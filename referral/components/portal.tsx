@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 import { useState } from 'react';
 import { Copy, Share2 } from 'lucide-react';
 import { useMe } from '@/lib/store';
@@ -16,9 +17,11 @@ export function ShareLinks() {
   const copy = async (url: string) => {
     try { await navigator.clipboard.writeText(url); notify('Link copied.'); } catch { notify('Your browser blocked copying. Press and hold the link to copy it.', true); }
   };
+  const open = COMPANIES.filter((c) => db.settings.activeCompanies.includes(c.id)), formOnly = open.filter((c) => !c.site);
   return (
+    <>
     <ul className="links">
-      {COMPANIES.filter((c) => db.settings.activeCompanies.includes(c.id)).map((c) => {
+      {open.filter((c) => c.site).map((c) => {
         const url = `${c.site}/?ref=${me.code}`;
         const text = encodeURIComponent(`I recommend ${c.name}. You can reach them here: ${url}`);
         return (
@@ -32,6 +35,8 @@ export function ShareLinks() {
         );
       })}
     </ul>
+    {formOnly.length > 0 && <p style={{ marginTop: '1rem' }}>{formOnly.map((c) => c.name).join(' and ')} has no link. To send a client there, use <Link href="/portal/refer">the referral form</Link>.</p>}
+    </>
   );
 }
 

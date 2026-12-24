@@ -1,6 +1,6 @@
 import type { CompanyId, ReferralStatus, ReferrerType, RoleId, WithdrawalStatus } from './types';
 
-export interface Company { id: CompanyId; name: string; short: string; site: string; services: string[]; serviceLabel: string; stages: ReferralStatus[] }
+export interface Company { id: CompanyId; name: string; short: string; /** Where share links go. Leave out when the company's website does not take them. */ site?: string; services: string[]; serviceLabel: string; stages: ReferralStatus[] }
 
 /**
  * Companies a client can be referred to. Which ones are switched on is a setting,
@@ -23,8 +23,8 @@ export const COMPANIES: Company[] = [
     stages: ['submitted', 'contacted', 'inspection', 'quoted', 'won', 'paid'],
   },
   {
-    // Its live address for now; gavikinaenergy.com is not connected yet.
-    id: 'gavikina', name: 'Gavikina Energy', short: 'Gavikina', site: 'https://gavikina-website.vercel.app', serviceLabel: 'Service of interest',
+    // No share link: its website is not part of this work, so agents use the form.
+    id: 'gavikina', name: 'Gavikina Energy', short: 'Gavikina', serviceLabel: 'Service of interest',
     services: ['Solar for a home', 'Solar for a business', 'Solar for several sites'],
     stages: ['submitted', 'contacted', 'inspection', 'quoted', 'won', 'paid'],
   },
