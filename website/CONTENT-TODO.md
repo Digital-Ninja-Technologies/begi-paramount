@@ -18,7 +18,7 @@
 
 ## Agents and referral
 - [ ] Commission rates and rules. The site states none until they are agreed
-- [ ] Replace the "opening soon" page with the real dashboard when it is live
+- [ ] The dashboard at `/referral` is a review version with sample data and no real sign-in. Replace it before launch
 
 ## Images
 - [ ] All six photos are AI-generated illustrations. Replace with real photos of goods, sites and vehicles
