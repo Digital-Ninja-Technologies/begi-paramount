@@ -22,6 +22,12 @@ export const COMPANIES: Company[] = [
     services: ['Contract cleaning', 'Deep clean', 'One-off clean'],
     stages: ['submitted', 'contacted', 'inspection', 'quoted', 'won', 'paid'],
   },
+  {
+    // Its live address for now; gavikinaenergy.com is not connected yet.
+    id: 'gavikina', name: 'Gavikina Energy', short: 'Gavikina', site: 'https://gavikina-website.vercel.app', serviceLabel: 'Service of interest',
+    services: ['Solar for a home', 'Solar for a business', 'Solar for several sites'],
+    stages: ['submitted', 'contacted', 'inspection', 'quoted', 'won', 'paid'],
+  },
 ];
 export const company = (id: CompanyId) => COMPANIES.find((c) => c.id === id)!;
 

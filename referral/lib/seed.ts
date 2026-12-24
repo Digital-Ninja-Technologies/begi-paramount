@@ -42,9 +42,10 @@ export function seed(now = Date.now()): Db {
       { id: 'CR3', companyId: 'bfm', type: 'percentage', value: 500, months: 0, activeFrom: ago(365) },
       { id: 'CR4', companyId: 'clean', type: 'percentage', value: 400, months: 0, activeFrom: ago(365), activeTo: ago(120) },
       { id: 'CR5', companyId: 'clean', type: 'fixed', value: 50_000 * N, months: 0, activeFrom: ago(120) },
+      { id: 'CR6', companyId: 'gavikina', type: 'percentage', value: 300, months: 0, activeFrom: ago(365) },
     ],
     settings: {
-      minWithdrawal: 20_000 * N, holdingDays: 14, attributionDays: 90, activeCompanies: ['paramount', 'bfm', 'clean'],
+      minWithdrawal: 20_000 * N, holdingDays: 14, attributionDays: 90, activeCompanies: ['paramount', 'bfm', 'clean', 'gavikina'],
       terms: 'Sample terms, to be replaced with the terms Begi approves.\n\nRefer only people who have agreed to be contacted. Commission is earned when the client pays their invoice, and becomes available after the holding period. If an invoice is refunded, its commission is reversed.',
       faqs: [
         { q: 'When do I earn commission?', a: 'When the client you referred pays their invoice. Winning the contract alone does not create commission.' },
@@ -57,6 +58,7 @@ export function seed(now = Date.now()): Db {
   // id, referrer, company, service index, client, organisation, days ago sent, days ago last moved, status, value (₦m), paid invoice (₦m)
   type Row = [number, string, CompanyId, number, string, string, number, number, ReferralStatus, number?, number?];
   const rows: Row[] = [
+    [100, 'R2', 'gavikina', 1, 'Tayo Bassey', 'Sample Cold Store', 180, 139, 'paid', undefined, 4.2],
     [101, 'R1', 'paramount', 0, 'Grace Udo', 'Sample Hospital Group', 172, 131, 'paid', 18, 17.5],
     [102, 'R2', 'paramount', 1, 'Musa Garba', 'Example State Agency', 165, 118, 'paid', 42, 40],
     [103, 'R1', 'bfm', 0, 'Sola Martins', 'Placeholder Towers', 150, 112, 'paid', undefined, 4.8],
@@ -75,7 +77,7 @@ export function seed(now = Date.now()): Db {
     [116, 'R2', 'paramount', 0, 'Victor Aina', 'Example Farms', 41, 9, 'won', 9.5],
     [117, 'R4', 'paramount', 2, 'Ruth Bako', 'Placeholder Housing', 36, 14, 'quoted', 52],
     [118, 'R1', 'paramount', 2, 'Tobi Falade', 'Sample Logistics Park', 29, 4, 'won', 74],
-    [119, 'R5', 'bfm', 0, 'Nkechi Onu', 'Example House', 26, 8, 'inspection'],
+    [119, 'R5', 'gavikina', 0, 'Nkechi Onu', 'Example House', 26, 8, 'inspection'],
     [120, 'R1', 'bfm', 1, 'Sam Eke', 'Placeholder Court', 21, 3, 'quoted'],
     [121, 'R3', 'clean', 0, 'Ife Cole', 'Sample Suites', 18, 5, 'inspection'],
     [122, 'R2', 'paramount', 4, 'Abdul Kareem', 'Example Transit', 14, 2, 'contacted', 27],
@@ -83,6 +85,7 @@ export function seed(now = Date.now()): Db {
     [124, 'R4', 'paramount', 0, 'Bose Akpan', 'Sample Laboratories', 5, 5, 'submitted', 14],
     [125, 'R3', 'bfm', 2, 'Paul Okon', 'Placeholder Lodge', 3, 3, 'submitted'],
     [126, 'R1', 'clean', 1, 'Dayo Olu', 'Example Studios', 1, 1, 'submitted'],
+    [127, 'R4', 'gavikina', 1, 'Efe Musa', 'Sample Bakery', 0.5, 0.5, 'submitted'],
   ];
   for (const [n, referrerId, companyId, s, clientName, organisation, sent, moved, status, value, invoice] of rows) {
     const c = company(companyId);

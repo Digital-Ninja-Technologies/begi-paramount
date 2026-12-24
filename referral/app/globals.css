@@ -37,7 +37,7 @@ img { display: block; max-width: 100%; }
 .review { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; padding: 0.4rem 1.25rem; background: var(--warn-bg); color: var(--warn); font-size: 0.9rem; font-weight: 500; }
 .review label { display: flex; align-items: center; gap: 0.5rem; margin-left: auto; }
 .review label > span { flex: none; }
-.review select { min-height: 34px; padding: 0 0.4rem; border: 1px solid #b98f00; background: #fff; color: var(--ink); max-width: 290px; }
+.review select { min-height: 34px; padding: 0 2.1rem 0 0.65rem; border: 1px solid #b98f00; background-position: right 0.6rem center; background-size: 16px; color: var(--ink); max-width: 290px; }
 .review button { border: 0; background: none; color: inherit; text-decoration: underline; text-underline-offset: 3px; min-height: 34px; padding: 0; }
 
 /* Shell */
@@ -119,6 +119,9 @@ main { padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1rem, 3.5vw, 3rem) 4rem; width
 .field label, .label { font-weight: 600; }
 .field small { font-size: 0.9rem; color: var(--muted); }
 input:not([type='checkbox'], [type='radio'], [type='file']), select, textarea { width: 100%; min-height: 46px; padding: 0.55rem 0.75rem; background: #fff; border: 1px solid #7f8aa3; border-radius: 0; font-size: 1rem; }
+/* Our own arrow, so its gap from the edge matches the text's in every browser. */
+select { appearance: none; padding-right: 2.6rem; text-overflow: ellipsis; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2313234a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.75rem center / 18px; }
+@media (forced-colors: active) { select { appearance: auto; padding-right: 0.75rem; background-image: none; } }
 textarea { min-height: 110px; resize: vertical; }
 input[type='file'] { padding: 0.55rem; border: 1px dashed #7f8aa3; width: 100%; }
 ::placeholder { color: #6b748a; opacity: 1; }

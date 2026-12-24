@@ -15,7 +15,7 @@ interface Store extends State {
   run: (action: (db: Db) => Db, done?: string) => string | null;
   signIn: (s: Session) => void; reset: () => void; notify: (message: string, bad?: boolean) => void;
 }
-const KEY = 'begi-referral-review-v1';
+const KEY = 'begi-referral-review-v2';
 const Context = createContext<Store | null>(null);
 
 function load(): State {

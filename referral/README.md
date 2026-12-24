@@ -31,7 +31,9 @@ Amounts are whole numbers of kobo. Permissions are saved per person: a role only
 ## Assumptions to confirm with the client
 
 - Agents and referrers share one system, and an agent is a type of referrer.
-- The portal can serve all three Begi companies. Settings has a switch for each, so it can be Begi Paramount only.
+- The portal serves Begi Paramount, BFM, Begi Clean and Gavikina Energy. Settings has a switch for each.
+- Gavikina's website already has its own "Become an agent" page and says commission is tiered by system size. Here its rate is a sample percentage. Decide whether its agents move here, and add its real tiers.
+- Gavikina's website must read `?ref=` links before shared links can credit an agent.
 - Commission rates, the smallest withdrawal, the terms and the FAQs are samples.
 - The 14-day holding period, the 90-day link and the 48-hour pause after a bank change are the PRD's proposals.
 - The permission list follows PRD 5.4, plus "Record a client payment", because that action creates commission.

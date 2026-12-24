@@ -1,4 +1,4 @@
-export type CompanyId = 'paramount' | 'bfm' | 'clean';
+export type CompanyId = 'paramount' | 'bfm' | 'clean' | 'gavikina';
 
 export type ReferralStatus =
   | 'submitted' | 'contacted' | 'inspection' | 'quoted' | 'won' | 'paid' | 'lost' | 'not_eligible';
