@@ -1,0 +1,50 @@
+---
+import { nav, site, sisterCompanies } from '../data/site';
+import { divisions } from '../data/divisions';
+import Tbc from './Tbc.astro';
+const { contact } = site;
+---
+<footer class="site-footer">
+  <div class="cols">
+    <div class="about">
+      <img src="/brand/begi-paramount-logo-white.svg" alt="" width="200" height="59" />
+      <p>{site.legalName}, a Begi Group company.</p>
+    </div>
+    <div>
+      <h2>Divisions</h2>
+      <ul>{divisions.map((d) => <li><a href={`/divisions/${d.slug}`}>{d.name}</a></li>)}</ul>
+    </div>
+    <div>
+      <h2>Company</h2>
+      <ul>{nav.filter((n) => !n.menu).map((n) => <li><a href={n.href}>{n.label}</a></li>)}<li><a href="/request-a-quote">Request a quote</a></li></ul>
+    </div>
+    <div>
+      <h2>Sister companies</h2>
+      <ul>{sisterCompanies.map((c) => <li>{c.url ? <a href={c.url}>{c.name}</a> : <span>{c.name}</span>}</li>)}</ul>
+    </div>
+    <div>
+      <h2>Contact<Tbc show={!contact.confirmed} /></h2>
+      <ul>
+        <li>{contact.address}</li>
+        <li><a href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a></li>
+        <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="legal"><span>© {new Date().getFullYear()} {site.legalName}</span> <a href="/privacy">Privacy notice</a></p>
+</footer>
+
+<style>
+  .site-footer { background: var(--navy); color: #c4cde0; padding: clamp(3rem, 5vw, 4.5rem) var(--gutter) 1.5rem; font-size: 1rem; }
+  .cols { display: grid; gap: 2.5rem 3rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .about { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.25rem; padding-bottom: 2rem; border-bottom: 1px solid rgb(255 255 255 / 18%); }
+  .about img { width: 200px; }
+  h2 { font: 600 1.25rem/1.2 var(--serif); letter-spacing: 0; color: #fff; margin-bottom: 1rem; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+  li { overflow-wrap: anywhere; }
+  a { color: #fff; text-decoration: none; }
+  a:hover { color: #fff; text-decoration: underline; }
+  .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; max-width: none; margin-top: 3rem; font-size: 0.9rem; }
+  @media (max-width: 960px) { .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+</style>

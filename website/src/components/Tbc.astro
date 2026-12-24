@@ -1,0 +1,7 @@
+---
+// Marks content still waiting on the client. Hidden when PUBLIC_DRAFT_MARKERS=false.
+import { site } from '../data/site';
+interface Props { show?: boolean; label?: string }
+const { show = true, label = 'To confirm' } = Astro.props;
+---
+{show && site.showDraftMarkers && <span class="tbc">{label}</span>}

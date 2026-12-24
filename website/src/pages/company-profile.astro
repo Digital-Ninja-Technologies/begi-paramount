@@ -1,0 +1,103 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Tbc from '../components/Tbc.astro';
+import { site, sisterCompanies } from '../data/site';
+import { divisions } from '../data/divisions';
+import { leaders, registrations } from '../data/company';
+
+const draft = site.showDraftMarkers;
+const people = leaders.filter((l) => l.name || draft);
+const documents = registrations.filter((r) => r.held || draft);
+---
+<Base title="Company profile" description="Who Begi Paramount Investment Ltd is, what its five divisions do, its leadership and its registrations.">
+  <PageHero title="Company profile" lead="Begi Paramount Investment Ltd is a corporate and government contracting company, and part of Begi Group." />
+
+  <section class="band first">
+    <div class="split">
+      <div class="body">
+        <h2>Who we are</h2>
+        <p class="lead">We source, supply and deliver for organisations that buy through a formal process.</p>
+        <p>Our work starts with goods and equipment, and extends to the contracts, projects, manufacturer relationships and vehicles that organisations need around them. Clients can use one division for a single order or bring several together under one contract.</p>
+        <p>We serve corporate organisations, government agencies and institutions across Nigeria.<Tbc /></p>
+      </div>
+      <dl class="rows facts">
+        <div><dt>Registered name</dt><dd>{site.legalName}</dd></div>
+        {draft && <div><dt>RC number</dt><dd>To be supplied<Tbc /></dd></div>}
+        <div><dt>Parent company</dt><dd>Begi Group</dd></div>
+        <div><dt>Business</dt><dd>Corporate and government contracting</dd></div>
+        <div><dt>Head office</dt><dd>{site.contact.address}<Tbc show={!site.contact.confirmed} /></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band tint">
+    <div class="head"><h2>What we do</h2></div>
+    <ul class="rows">
+      {divisions.map((d) => (
+        <li>
+          <h3><a href={`/divisions/${d.slug}`}>{d.name}</a></h3>
+          <div><p>{d.intro}</p><p class="scope">{d.covers.map((c) => c.title).join(' · ')}</p></div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {people.length > 0 && (
+    <section class="band">
+      <div class="head"><h2>Leadership</h2></div>
+      <ul class="people">
+        {people.map((p) => (
+          <li>
+            <h3>{p.name || 'Name to be supplied'}<Tbc show={!p.name} /></h3>
+            <p>{p.role}</p>
+            {p.bio && <p>{p.bio}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section class="band tint">
+    <div class="split">
+      <div>
+        <h2>Registrations and certifications</h2>
+        <p class="lead" style="margin-top:1.25rem">Buyers can ask for our registration documents with any quotation or bid.</p>
+        <div class="actions"><a class="btn line" href="/contact">Ask for our documents</a></div>
+      </div>
+      {documents.length > 0 && (
+        <ul class="rows docs">
+          {documents.map((r) => <li><strong>{r.name}<Tbc show={!r.held} label="Document needed" /></strong><p>{r.issuer}</p></li>)}
+        </ul>
+      )}
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="head">
+      <h2>Our sister companies</h2>
+      <p class="lead">Begi Group runs specialist companies for work outside our divisions, such as facility management, cleaning and solar power.</p>
+    </div>
+    <ul class="rows">
+      {sisterCompanies.map((c) => (
+        <li><h3>{c.url ? <a href={c.url}>{c.name}</a> : c.name}</h3><p>{c.text}{!c.url && ' Website coming soon.'}</p></li>
+      ))}
+    </ul>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .first { padding-top: 1rem; }
+  .body h2 { margin-bottom: 1.25rem; }
+  .facts > div { grid-template-columns: 9.5rem minmax(0, 1fr); padding: 1rem 0; gap: 1rem; }
+  dt { color: var(--muted); }
+  dd { margin: 0; font-weight: 600; }
+  .rows h3 a { color: inherit; text-decoration-color: var(--green); text-decoration-thickness: 2px; }
+  .rows .scope { color: var(--ink); font-weight: 500; }
+  .people { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  .people li { border-top: 5px solid var(--green); padding-top: 1.1rem; }
+  .people p { color: var(--muted); margin-top: 0.4rem; }
+</style>

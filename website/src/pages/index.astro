@@ -1,0 +1,93 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import DivisionGrid from '../components/DivisionGrid.astro';
+import Tbc from '../components/Tbc.astro';
+import port from '../assets/port.jpg';
+import oem from '../assets/oem.jpg';
+import { industries, industriesConfirmed } from '../data/industries';
+
+const buyers = [
+  { name: 'Government agencies', text: 'Tenders, public-sector supply contracts and approved contracting opportunities.', href: '/divisions/government-institutional-contracts' },
+  { name: 'Corporate organisations', text: 'Equipment and goods, managed projects, and company vehicles.', href: '/divisions/procurement-general-supply' },
+  { name: 'Institutions', text: 'Formal procurement, from the first quotation to delivery on site.', href: '/divisions/government-institutional-contracts' },
+];
+---
+<Base>
+  <section class="hero blue">
+    <div class="copy">
+      <h1>Procurement, contracts and supply for business and government.</h1>
+      <p class="lead">Begi Paramount supplies goods and equipment, delivers projects and manages vehicle fleets for corporate organisations, agencies and institutions in Nigeria.</p>
+      <div class="actions">
+        <a class="btn" href="/request-a-quote">Request a quote</a>
+        <a class="btn line" href="/partner-with-us">Partner with us</a>
+      </div>
+    </div>
+    <Image class="shot" src={port} alt="Reach stacker lifting a shipping container beside stacked containers" widths={[480, 800, 1152]} sizes="(max-width: 860px) 100vw, 55vw" loading="eager" fetchpriority="high" />
+  </section>
+
+  <section class="band">
+    <div class="head">
+      <h2>Five divisions, one contractor</h2>
+      <p class="lead">Use one division for a single order, or several together on a larger contract.</p>
+    </div>
+    <DivisionGrid />
+  </section>
+
+  <section class="band tint">
+    <div class="split">
+      <div>
+        <h2>Who we work for</h2>
+        <p class="lead who">We are set up for buyers with a formal process: specifications, quotations, bids and delivery records.</p>
+        <a class="btn line" href="/company-profile">Read our company profile</a>
+      </div>
+      <ul class="rows">
+        {buyers.map((b) => <li><h3><a href={b.href}>{b.name}</a></h3><p>{b.text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="oem">
+    <Image src={oem} alt="Row of new industrial pumps on a factory bench" widths={[480, 800, 1248]} sizes="(max-width: 860px) 100vw, 50vw" />
+    <div>
+      <h2>Do you make something Nigeria needs?</h2>
+      <p class="lead">We work with local and international manufacturers on sourcing, authorised distribution and market development.</p>
+      <div class="actions"><a class="btn" href="/partner-with-us?type=oem">See OEM opportunities</a></div>
+    </div>
+  </section>
+
+  <section class="band industries">
+    <h2>Industries we serve<Tbc show={!industriesConfirmed} /></h2>
+    <ul>{industries.map((i) => <li>{i.name}</li>)}</ul>
+    <a class="btn line" href="/industries">What we supply to each</a>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem); padding-inline: var(--gutter); align-items: center; min-height: min(700px, calc(100vh - var(--header))); overflow: hidden; }
+  .copy { padding-block: 3.5rem; }
+  .copy .lead { margin-top: 1.5rem; }
+  .shot { align-self: end; width: calc(100% + var(--gutter)); max-width: none; height: min(640px, calc(100vh - var(--header) - 40px)); object-fit: cover; object-position: 78% 50%; clip-path: var(--roof); }
+  .who { margin: 1.25rem 0 2rem; }
+  .rows h3 a { color: inherit; text-decoration: none; }
+  .rows h3 a:hover { color: var(--blue); text-decoration: underline; }
+  .oem { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+  .oem img { width: 100%; height: 100%; min-height: 380px; max-height: 560px; object-fit: cover; }
+  .oem > div { padding: 3.5rem var(--gutter) 3.5rem clamp(1.25rem, 6vw, 5.5rem); }
+  .oem .lead { margin-top: 1.25rem; }
+  .industries { border-top: 1px solid var(--line); }
+  .industries ul { list-style: none; margin: 2rem 0 2.25rem; padding: 0; font: 500 clamp(1.4rem, 1.4vw + 0.9rem, 2rem)/1.35 var(--serif); color: var(--blue); columns: 2; column-gap: 4rem; }
+  .industries li { break-inside: avoid; padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 0; min-height: 0; }
+    .copy { padding-block: 3rem 1.25rem; }
+    .shot { width: calc(100% + 2 * var(--gutter)); margin-left: calc(-1 * var(--gutter)); height: 82vw; max-height: 480px; }
+    .oem { grid-template-columns: minmax(0, 1fr); }
+    .oem img { min-height: 0; max-height: 420px; }
+    .oem > div { padding: 2.5rem var(--gutter) 3.5rem; }
+    .industries ul { columns: 1; }
+  }
+</style>

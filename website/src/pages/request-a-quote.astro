@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+---
+<Base title="Request a quote" description="Send Begi Paramount a procurement enquiry or quote request for goods, contracts, projects or vehicles.">
+  <PageHero title="Request a quote" lead="Use this form for quotations, procurement enquiries and tender invitations." />
+  <section class="band first">
+    <div class="split">
+      <EnquiryForm kind="quote" />
+      <aside>
+        <h2>What happens next</h2>
+        <ul class="ticks">
+          <li>The right division reviews your request.</li>
+          <li>We contact you if anything in the specification is unclear.</li>
+          <li>You receive a quotation to review. Sending this form does not commit you to buy.</li>
+        </ul>
+        <h2>Offering a product or service?</h2>
+        <p>Manufacturers, distributors and contractors should use the <a href="/partner-with-us#enquiry">partnership form</a>.</p>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .first { padding-top: 0; }
+  aside { background: var(--tint); padding: clamp(1.5rem, 3vw, 2.5rem); border-top: 14px solid var(--blue); }
+  aside h2 { font-size: 1.7rem; margin-bottom: 1rem; }
+  aside h2:not(:first-child) { margin-top: 2.25rem; }
+  @media (min-width: 861px) { .split { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); } }
+</style>
