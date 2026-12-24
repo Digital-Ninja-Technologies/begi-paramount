@@ -13,9 +13,8 @@ export const site = {
     email: 'info@begiparamount.com',
     hours: 'Monday to Friday, 8am to 5pm',
   },
-  // The agent dashboard (../referral). Until it is live both links open the
-  // "opening soon" page in src/pages/referral.astro. See README, "Agent dashboard".
-  referral: { dashboard: '/referral', signUp: '/referral' },
+  // Served by the agent dashboard (../referral) through the rewrites in vercel.json.
+  referral: { dashboard: '/referral', signUp: '/referral/sign-up' },
   formsEndpoint: import.meta.env.PUBLIC_FORMS_ENDPOINT ?? '',
   showDraftMarkers: import.meta.env.PUBLIC_DRAFT_MARKERS !== 'false',
 };

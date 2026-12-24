@@ -42,11 +42,9 @@ Any page opened with `?ref=CODE` keeps the code for 90 days and sends it with ev
 
 ## Agent dashboard
 
-`/referral` belongs to the agent dashboard, whose code lives in [`../referral`](../referral). Until it is live, `src/pages/referral.astro` shows an "opening soon" page there. When the dashboard goes live:
+`/referral` belongs to the agent dashboard, a separate app in [`../referral`](../referral) with its own Vercel project. `vercel.json` sends `/referral` and everything under it to that project. The links in the top bar, homepage section and footer come from `site.referral` (`src/data/site.ts`).
 
-1. Delete `src/pages/referral.astro`. Static files win over rewrites, so it would hide the dashboard.
-2. Set the dashboard and sign-up addresses in `site.referral` (`src/data/site.ts`). The top bar, homepage section and footer all use them.
-3. Add the rewrite that sends `/referral` to the dashboard's deployment.
+Don't add a page at `src/pages/referral.astro`: static files win over rewrites, so it would hide the dashboard. The rewrites only run on Vercel, so these links give a 404 in local previews.
 
 ## Brand
 
