@@ -1,7 +1,7 @@
 export type CompanyId = 'paramount' | 'bfm' | 'clean' | 'gavikina';
 
 export type ReferralStatus =
-  | 'submitted' | 'contacted' | 'inspection' | 'quoted' | 'won' | 'paid' | 'lost' | 'not_eligible';
+  | 'submitted' | 'contacted' | 'inspection' | 'quoted' | 'won' | 'part_paid' | 'paid' | 'lost' | 'not_eligible';
 
 export type ReferrerType = 'agent' | 'public' | 'staff';
 export type ReferrerStatus = 'pending' | 'active' | 'suspended' | 'rejected';
@@ -23,6 +23,8 @@ export interface Referral {
   /** Kobo. Asked for on Begi Paramount opportunities only. */
   estimatedValue?: number;
   notes: string; documents: string[];
+  /** Set by an admin for this referral only. Used instead of the company's rule. */
+  commission?: { type: CommissionRule['type']; value: number; cap?: number };
   status: ReferralStatus; flag?: string; reason?: string; createdAt: string; events: ReferralEvent[];
 }
 
@@ -38,8 +40,17 @@ export interface CommissionRule {
   activeFrom: string; activeTo?: string;
 }
 
+/** One payment from a client, and the commission it earned. An invoice paid in parts has several, sharing its number. */
 export interface Earning {
-  id: string; referralId: string; referrerId: string; invoiceAmount: number; amount: number;
+  id: string; referralId: string; referrerId: string;
+  invoiceId: string; invoiceTotal: number;
+  /** Share of the invoice this payment covers, in basis points (5000 = 50%). */
+  percent: number;
+  /** What the client paid this time, in kobo. */
+  received: number;
+  /** Commission on this payment, in kobo. */
+  amount: number;
+  /** The day the client paid. The holding period starts here. */
   createdAt: string; availableAt: string; reversed?: boolean;
 }
 

@@ -1,7 +1,8 @@
 /** Invented sample data for reviewing the screens. None of these people, clients or rates are real. */
 import { company, ROLES } from './config';
 import { allocate, DAY } from './select';
-import { commissionOn, ruleFor } from './actions';
+import { partPayment, termsFor } from './actions';
+import { date, naira } from './format';
 import type { AdminUser, Bank, CompanyId, Db, Referral, ReferralStatus, Referrer, RoleId } from './types';
 
 const N = 100; // naira to kobo
@@ -48,15 +49,15 @@ export function seed(now = Date.now()): Db {
       minWithdrawal: 20_000 * N, holdingDays: 14, attributionDays: 90, activeCompanies: ['paramount', 'bfm', 'clean', 'gavikina'],
       terms: 'Sample terms, to be replaced with the terms Begi approves.\n\nRefer only people who have agreed to be contacted. Commission is earned when the client pays their invoice, and becomes available after the holding period. If an invoice is refunded, its commission is reversed.',
       faqs: [
-        { q: 'When do I earn commission?', a: 'When the client you referred pays their invoice. Winning the contract alone does not create commission.' },
+        { q: 'When do I earn commission?', a: 'When the client you referred pays their invoice. If they pay in parts, you earn in parts too: half the invoice paid means half the commission. Winning the contract alone does not create commission.' },
         { q: 'Why is some of my commission pending?', a: 'Commission waits for a short holding period after the client pays, in case of a refund or dispute. After that you can withdraw it.' },
         { q: 'What happens if someone else referred the same client?', a: 'The first valid referral earns the commission. We check every match by hand before deciding.' },
       ],
     },
   };
 
-  // id, referrer, company, service index, client, organisation, days ago sent, days ago last moved, status, value (₦m), paid invoice (₦m)
-  type Row = [number, string, CompanyId, number, string, string, number, number, ReferralStatus, number?, number?];
+  // id, referrer, company, service index, client, organisation, days ago sent, days ago last moved, status, value (₦m), invoice (₦m), percent of it paid
+  type Row = [number, string, CompanyId, number, string, string, number, number, ReferralStatus, number?, number?, number?];
   const rows: Row[] = [
     [100, 'R2', 'gavikina', 1, 'Tayo Bassey', 'Sample Cold Store', 180, 139, 'paid', undefined, 4.2],
     [101, 'R1', 'paramount', 0, 'Grace Udo', 'Sample Hospital Group', 172, 131, 'paid', 18, 17.5],
@@ -74,7 +75,7 @@ export function seed(now = Date.now()): Db {
     [113, 'R1', 'clean', 0, 'Ada Nnamdi', 'Example Offices', 61, 26, 'paid', undefined, 2.4],
     [114, 'R3', 'paramount', 0, 'Bode Salami', 'Placeholder Foods', 55, 19, 'paid', 12, 11.6],
     [115, 'R1', 'paramount', 1, 'Linda Osei', 'Sample Water Board', 47, 6, 'paid', 38, 36],
-    [116, 'R2', 'paramount', 0, 'Victor Aina', 'Example Farms', 41, 9, 'won', 9.5],
+    [116, 'R2', 'paramount', 0, 'Victor Aina', 'Example Farms', 41, 9, 'part_paid', 9.5, 9, 50],
     [117, 'R4', 'paramount', 2, 'Ruth Bako', 'Placeholder Housing', 36, 14, 'quoted', 52],
     [118, 'R1', 'paramount', 2, 'Tobi Falade', 'Sample Logistics Park', 29, 4, 'won', 74],
     [119, 'R5', 'gavikina', 0, 'Nkechi Onu', 'Example House', 26, 8, 'inspection'],
@@ -87,10 +88,10 @@ export function seed(now = Date.now()): Db {
     [126, 'R1', 'clean', 1, 'Dayo Olu', 'Example Studios', 1, 1, 'submitted'],
     [127, 'R4', 'gavikina', 1, 'Efe Musa', 'Sample Bakery', 0.5, 0.5, 'submitted'],
   ];
-  for (const [n, referrerId, companyId, s, clientName, organisation, sent, moved, status, value, invoice] of rows) {
+  for (const [n, referrerId, companyId, s, clientName, organisation, sent, moved, status, value, invoice, paid = 100] of rows) {
     const c = company(companyId);
-    const end = c.stages.indexOf(status);
-    const path: ReferralStatus[] = end >= 0 ? c.stages.slice(0, end + 1) : ['submitted', 'contacted', status];
+    const end = c.stages.indexOf(status === 'part_paid' ? 'won' : status);
+    const path: ReferralStatus[] = end >= 0 ? [...c.stages.slice(0, end + 1), ...(status === 'part_paid' ? [status] : [])] : ['submitted', 'contacted', status];
     const r: Referral = {
       id: `BR-${n}`, referrerId, companyId, service: c.services[s], clientName, organisation, status, source: n % 3 ? 'manual' : 'link',
       phone: `0800 000 1${n}`, email: `${clientName.split(' ')[0].toLowerCase()}@client${n}.example.com`,
@@ -100,10 +101,12 @@ export function seed(now = Date.now()): Db {
     if (status === 'lost') r.reason = 'The client chose another supplier.';
     if (status === 'not_eligible') r.reason = 'Already a Begi Paramount client.';
     if (r.reason) r.events[r.events.length - 1].note = r.reason;
+    if (n === 118) r.commission = { type: 'percentage', value: 150 };
     db.referrals.push(r);
     if (invoice) {
-      const invoiceAmount = Math.round(invoice * 1e6) * N;
-      db.earnings.push({ id: `E${n}`, referralId: r.id, referrerId, invoiceAmount, amount: commissionOn(ruleFor(db, r)!, invoiceAmount), createdAt: ago(moved), availableAt: ago(moved - 14) });
+      const invoiceTotal = Math.round(invoice * 1e6) * N, { received, commission } = partPayment(termsFor(db, r)!, invoiceTotal, paid * 100);
+      db.earnings.push({ id: `E${n}`, referralId: r.id, referrerId, invoiceId: `INV${n}`, invoiceTotal, percent: paid * 100, received, amount: commission, createdAt: ago(moved), availableAt: ago(moved - 14) });
+      r.events[r.events.length - 1].note = `The client paid ${naira(received)} on ${date(ago(moved))}. That makes ${paid}% of the invoice.`;
     }
   }
   db.referrals.find((r) => r.id === 'BR-124')!.flag = 'Same organisation as BR-123, sent four days earlier. The first valid referral wins.';

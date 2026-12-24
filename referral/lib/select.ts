@@ -8,6 +8,25 @@ const live = (w: Withdrawal) => w.status !== 'rejected';
 export const allocated = (db: Db, earningId: string, only?: Withdrawal['status']) =>
   db.withdrawals.filter((w) => (only ? w.status === only : live(w))).flatMap((w) => w.lines).filter((l) => l.earningId === earningId).reduce((n, l) => n + l.amount, 0);
 
+export interface Invoice { id: string; total: number; paid: number; received: number; commission: number }
+/** A referral's invoices, oldest first, with how much of each the client has paid (basis points). Reversed payments do not count. */
+export function invoicesOf(db: Db, referralId: string): Invoice[] {
+  const out = new Map<string, Invoice>();
+  for (const e of db.earnings.filter((x) => x.referralId === referralId && !x.reversed)) {
+    const v = out.get(e.invoiceId) ?? { id: e.invoiceId, total: e.invoiceTotal, paid: 0, received: 0, commission: 0 };
+    out.set(e.invoiceId, { ...v, paid: v.paid + e.percent, received: v.received + e.received, commission: v.commission + e.amount });
+  }
+  return [...out.values()];
+}
+export const FULL = 10000;
+/** The invoice the client has started paying but not finished. */
+export const openInvoice = (db: Db, referralId: string) => invoicesOf(db, referralId).find((v) => v.paid < FULL);
+/** The latest payment, if it can still be reversed: its commission must not be in a withdrawal. */
+export function reversible(db: Db, referralId: string): Earning | undefined {
+  const last = db.earnings.filter((e) => e.referralId === referralId && !e.reversed).at(-1);
+  return last && !allocated(db, last.id) ? last : undefined;
+}
+
 export type EarningStatus = 'pending' | 'available' | 'requested' | 'withdrawn' | 'reversed';
 export function earningStatus(db: Db, e: Earning, now = Date.now()): EarningStatus {
   if (e.reversed) return 'reversed';

@@ -34,6 +34,8 @@ Amounts are whole numbers of kobo. Permissions are saved per person: a role only
 - The portal serves Begi Paramount, BFM, Begi Clean and Gavikina Energy. Settings has a switch for each.
 - Gavikina's website stays as it is, and its own agents stay there (decided 24 Dec 2026). So it has no share link here: agents refer clients to it with the form. Its rate is a sample.
 - Commission rates, the smallest withdrawal, the terms and the FAQs are samples.
+- When a client pays in parts, commission is earned in the same proportion (50% paid earns 50% of the commission). Each part has its own holding period, counted from the day the client paid.
+- A referral can have its own commission, set by an admin before the first payment. Fixed amounts and limits are also shared out by percentage paid.
 - The 14-day holding period, the 90-day link and the 48-hour pause after a bank change are the PRD's proposals.
 - The permission list follows PRD 5.4, plus "Record a client payment", because that action creates commission.
 

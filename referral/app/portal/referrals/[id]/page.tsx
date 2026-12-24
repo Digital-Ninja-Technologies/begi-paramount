@@ -2,9 +2,10 @@
 import { useParams } from 'next/navigation';
 import { useMe } from '@/lib/store';
 import { company } from '@/lib/config';
-import { earningStatus } from '@/lib/select';
+import { termsFor } from '@/lib/actions';
 import { date, naira } from '@/lib/format';
-import { EarningPill, Empty, PageHead, ReferralPill, Section } from '@/components/ui';
+import { Empty, PageHead, ReferralPill, Section } from '@/components/ui';
+import { Payments, termsText } from '@/components/commission';
 import { Trail } from '@/components/trail';
 
 export default function MyReferral() {
@@ -13,7 +14,7 @@ export default function MyReferral() {
   const back = { href: '/portal/referrals', label: 'My referrals' };
   const r = db.referrals.find((x) => x.id === id && x.referrerId === me.id);
   if (!r) return <><PageHead title="Referral not found" back={back} /><Empty title="This is not one of your referrals" /></>;
-  const earnings = db.earnings.filter((e) => e.referralId === r.id);
+  const terms = termsFor(db, r), closed = r.status === 'lost' || r.status === 'not_eligible';
   return (
     <>
       <PageHead back={back} title={r.organisation || r.clientName} text={`${r.id}, sent ${date(r.createdAt)}`} actions={<ReferralPill r={r} />} />
@@ -34,8 +35,8 @@ export default function MyReferral() {
             </dl>
           </Section>
           <Section title="Commission">
-            {earnings.length ? <dl className="facts">{earnings.map((e) => { const s = earningStatus(db, e); return <div key={e.id}><dt>Invoice {naira(e.invoiceAmount)}</dt><dd><strong>{naira(e.amount)}</strong> <EarningPill status={s} />{s === 'pending' && <><br /><small className="muted">Available on {date(e.availableAt)}</small></>}</dd></div>; })}</dl>
-              : <p className="muted">Commission appears here when the client pays their invoice.</p>}
+            {terms && !closed && <p className="muted" style={{ marginBottom: '0.75rem' }}>{termsText(terms)}</p>}
+            {db.earnings.some((e) => e.referralId === r.id) ? <Payments db={db} r={r} /> : <p className="muted">{closed ? 'This referral does not earn commission.' : 'Commission appears here when the client pays. If they pay in parts, so does the commission.'}</p>}
           </Section>
         </div>
       </div>

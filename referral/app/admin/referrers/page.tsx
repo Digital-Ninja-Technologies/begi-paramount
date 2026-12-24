@@ -31,7 +31,7 @@ function Referrers() {
       <Table label="Agents and referrers" rows={rows} href={(r) => `/admin/referrers/${r.id}`} empty={<Empty title="Nobody matches"><p>Try another search or status.</p></Empty>} cols={[
         { head: 'Name', cell: (r) => <Two a={r.name} b={r.organisation ?? r.email} /> },
         { head: 'Type', cell: (r) => REFERRER_TYPE[r.type] },
-        ...(may('referrals.view') ? [{ head: 'Referrals', num: true, cell: (r: { id: string }) => sent(r.id).length }, { head: 'Won', num: true, cell: (r: { id: string }) => sent(r.id).filter((x) => ['won', 'paid'].includes(x.status)).length }] : []),
+        ...(may('referrals.view') ? [{ head: 'Referrals', num: true, cell: (r: { id: string }) => sent(r.id).length }, { head: 'Won', num: true, cell: (r: { id: string }) => sent(r.id).filter((x) => ['won', 'part_paid', 'paid'].includes(x.status)).length }] : []),
         { head: 'Joined', cell: (r) => date(r.createdAt) },
         { head: 'Status', cell: (r) => <ReferrerPill status={r.status} /> },
       ]} />

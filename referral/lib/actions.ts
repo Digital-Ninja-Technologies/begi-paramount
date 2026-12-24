@@ -4,8 +4,8 @@
  */
 import { company, describe, REFERRAL_STATUS, REFERRER_TYPE, ROLES } from './config';
 import { activeSupers, can, changes, isSuper, refuseUserChange, type UserInput } from './permissions';
-import { allocate, balance, DAY, withdrawalCompanies } from './select';
-import { naira, maskAccount } from './format';
+import { allocate, balance, DAY, FULL, invoicesOf, openInvoice, reversible, withdrawalCompanies } from './select';
+import { date, day, maskAccount, naira, percent } from './format';
 import type { AdminUser, CommissionRule, CompanyId, Db, Referral, ReferralStatus, Referrer, ReferrerType, Settings } from './types';
 
 export class Refused extends Error {}
@@ -143,7 +143,7 @@ export function setReferralStatus(db: Db, actorId: string, id: string, status: R
   const actor = admin(db, actorId, 'referrals.edit', r.companyId);
   if (r.flag) refuse('Review the flag on this referral first.');
   if (status === 'paid') refuse('Record the client’s payment instead, so the commission is worked out.');
-  if (r.status === 'paid') refuse('The client has already paid, so the stage can no longer change.');
+  if (r.status === 'part_paid' || r.status === 'paid') refuse('The client has started paying, so the stage changes only with their payments.');
   if (!NEEDS_REASON.includes(status) && !company(r.companyId).stages.includes(status)) refuse('That company does not use this stage.');
   if (NEEDS_REASON.includes(status)) required(note, 'a reason. The agent will see it');
   return change(db, (d) => {
@@ -169,12 +169,12 @@ export function reassignReferral(db: Db, actorId: string, id: string, companyId:
   const r = find(db.referrals, id);
   const actor = admin(db, actorId, 'referrals.edit', r.companyId);
   admin(db, actorId, 'referrals.edit', companyId);
-  if (['won', 'paid'].includes(r.status)) refuse('A won or paid referral cannot move to another company.');
+  if (['won', 'part_paid', 'paid'].includes(r.status)) refuse('A won or paid referral cannot move to another company.');
   if (companyId === r.companyId) refuse('It is already with that company.');
   if (!company(companyId).services.includes(service)) refuse('Choose a service.');
   return change(db, (d) => {
     const x: Referral = find(d.referrals, id);
-    x.companyId = companyId; x.service = service; x.status = 'submitted'; x.reason = undefined;
+    x.companyId = companyId; x.service = service; x.status = 'submitted'; x.reason = undefined; x.commission = undefined;
     x.events.push({ status: 'submitted', note: `Moved from ${company(r.companyId).short} to ${company(companyId).short}`, source: 'admin', at: nowIso() });
     log(d, actor.name, 'Moved a referral', id, `${company(r.companyId).short} to ${company(companyId).short}`);
   });
@@ -185,28 +185,97 @@ export function ruleFor(db: Db, r: Pick<Referral, 'companyId' | 'service' | 'cre
   const live = db.rules.filter((x) => x.companyId === r.companyId && x.activeFrom <= r.createdAt && (!x.activeTo || x.activeTo > r.createdAt)).sort((a, b) => b.activeFrom.localeCompare(a.activeFrom));
   return live.find((x) => x.service === r.service) ?? live.find((x) => !x.service);
 }
-export function commissionOn(rule: CommissionRule, invoice: number): number {
-  const raw = rule.type === 'fixed' ? rule.value : Math.floor((invoice * rule.value) / 10000);
-  return Math.min(raw, rule.cap ?? raw);
+type Terms = Pick<CommissionRule, 'type' | 'value' | 'cap' | 'months'>;
+/** What this referral pays: its own commission if an admin set one, otherwise the company's rule. */
+export function termsFor(db: Db, r: Referral): Terms | undefined {
+  const rule = ruleFor(db, r);
+  return r.commission ? { ...r.commission, months: rule?.months ?? 0 } : rule;
 }
-/** Stands in for the Odoo payment check (PRD 14.4) where an invoice has to be recorded by hand. */
-export function recordPayment(db: Db, actorId: string, id: string, invoiceAmount: number): Db {
+/** A share of an amount, rounded down. BigInt because large invoices in kobo pass the safe integer limit. */
+const share = (amount: number, basisPoints: number) => Number((BigInt(amount) * BigInt(basisPoints)) / BigInt(FULL));
+export function commissionOn(terms: Pick<Terms, 'type' | 'value' | 'cap'>, invoice: number): number {
+  const raw = terms.type === 'fixed' ? terms.value : share(invoice, terms.value);
+  return Math.min(raw, terms.cap ?? raw);
+}
+/**
+ * What a payment adds when it brings the client to `paid` of the invoice. Commission follows the
+ * share paid, so the parts always add up to the commission on the whole invoice.
+ */
+export function partPayment(terms: Terms, total: number, paid: number, before = { received: 0, commission: 0 }) {
+  return { received: share(total, paid) - before.received, commission: share(commissionOn(terms, total), paid) - before.commission };
+}
+
+export interface Payment {
+  /** Kobo. Needed for a new invoice; ignored while one is part paid. */
+  invoiceTotal?: number;
+  /** How much of the invoice the client has paid so far, in basis points. */
+  paid: number;
+  /** The day they paid, as 2026-12-24. */
+  paidOn: string;
+}
+/** Stands in for the Odoo payment check (PRD 14.4) where a payment has to be recorded by hand. */
+export function recordPayment(db: Db, actorId: string, id: string, input: Payment): Db {
   const r = find(db.referrals, id);
   const actor = admin(db, actorId, 'invoices.record', r.companyId);
-  if (!Number.isSafeInteger(invoiceAmount) || invoiceAmount <= 0) refuse('Enter the invoice amount.');
-  if (r.status !== 'won' && r.status !== 'paid') refuse('Mark the referral as won before recording a payment.');
-  const rule = ruleFor(db, r) ?? refuse('No commission rule applied when this referral was sent. Add one first.');
-  const earlier = db.earnings.filter((e) => e.referralId === id).sort((a, b) => a.createdAt.localeCompare(b.createdAt));
-  if (earlier.length && !rule.months) refuse('Commission on this referral is paid on the first invoice only.');
-  if (earlier.length) {
-    const end = new Date(earlier[0].createdAt); end.setMonth(end.getMonth() + rule.months);
-    if (end.getTime() < Date.now()) refuse(`Commission on this referral ended after ${rule.months} months.`);
+  if (!['won', 'part_paid', 'paid'].includes(r.status)) refuse('Mark the referral as won before recording a payment.');
+  const terms = termsFor(db, r) ?? refuse('No commission is set for this referral. Set it first.');
+  const open = openInvoice(db, id), total = open?.total ?? input.invoiceTotal ?? 0, { paid, paidOn } = input;
+  if (!Number.isSafeInteger(total) || total <= 0) refuse('Enter the invoice total.');
+  if (!Number.isInteger(paid) || paid <= 0 || paid > FULL) refuse('Enter a percentage between 0.01 and 100.');
+  if (open && paid <= open.paid) refuse(`The client has already paid ${percent(open.paid)}. Enter the new total percentage, which must be higher.`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(paidOn) || Number.isNaN(Date.parse(paidOn))) refuse('Enter the date the client paid.');
+  if (paidOn > day()) refuse('The payment date cannot be in the future.');
+  if (paidOn < day(r.createdAt)) refuse('The payment date cannot be before the referral was sent.');
+  const earlier = db.earnings.filter((e) => e.referralId === id && !e.reversed);
+  if (earlier.length && paidOn < day(earlier.at(-1)!.createdAt)) refuse(`The payment date cannot be before the last payment, on ${date(earlier.at(-1)!.createdAt)}.`);
+  const paidAt = paidOn === day() ? nowIso() : new Date(`${paidOn}T12:00:00+01:00`).toISOString();
+  if (earlier.length && !open) {
+    if (!terms.months) refuse('Commission on this referral is paid on the first invoice only.');
+    const end = new Date(earlier[0].createdAt); end.setMonth(end.getMonth() + terms.months);
+    if (end.getTime() < Date.parse(paidAt)) refuse(`Commission on this referral ended after ${terms.months} months.`);
   }
   return change(db, (d) => {
-    const at = nowIso(), amount = commissionOn(rule, invoiceAmount), x = find(d.referrals, id);
-    d.earnings.push({ id: nextId(d, 'E'), referralId: id, referrerId: r.referrerId, invoiceAmount, amount, createdAt: at, availableAt: new Date(Date.parse(at) + d.settings.holdingDays * DAY).toISOString() });
-    x.status = 'paid'; x.events.push({ status: 'paid', source: 'admin', at });
-    log(d, actor.name, 'Recorded a client payment', id, `Invoice ${naira(invoiceAmount)}, commission ${naira(amount)}`);
+    const { received, commission } = partPayment(terms, total, paid, open), x = find(d.referrals, id);
+    d.earnings.push({
+      id: nextId(d, 'E'), referralId: id, referrerId: r.referrerId, invoiceId: open?.id ?? nextId(d, 'INV'), invoiceTotal: total, percent: paid - (open?.paid ?? 0),
+      received, amount: commission, createdAt: paidAt, availableAt: new Date(Date.parse(paidAt) + d.settings.holdingDays * DAY).toISOString(),
+    });
+    x.status = paid === FULL ? 'paid' : 'part_paid';
+    x.events.push({ status: x.status, note: `The client paid ${naira(received)} on ${date(paidAt)}. That makes ${percent(paid)} of the invoice.`, source: 'admin', at: nowIso() });
+    log(d, actor.name, 'Recorded a client payment', id, `${naira(received)} on ${date(paidAt)}, ${percent(paid)} of ${naira(total)} paid so far, commission ${naira(commission)}`);
+  });
+}
+/** For a refund or a mistake. The record stays, marked as reversed. */
+export function reversePayment(db: Db, actorId: string, id: string, reason: string): Db {
+  const r = find(db.referrals, id);
+  const actor = admin(db, actorId, 'invoices.record', r.companyId);
+  const last = reversible(db, id) ?? refuse('The commission on this payment is already in a withdrawal, so it cannot be reversed here.');
+  required(reason, 'a reason. The agent will see it');
+  return change(db, (d) => {
+    const x = find(d.referrals, id);
+    find(d.earnings, last.id).reversed = true;
+    x.status = openInvoice(d, id) ? 'part_paid' : invoicesOf(d, id).length ? 'paid' : 'won';
+    x.events.push({ status: x.status, note: `The payment of ${naira(last.received)} was reversed: ${reason.trim()}`, source: 'admin', at: nowIso() });
+    log(d, actor.name, 'Reversed a client payment', id, `${naira(last.received)}, commission ${naira(last.amount)}. ${reason.trim()}`);
+  });
+}
+
+function checkCommission(c: Pick<Terms, 'type' | 'value' | 'cap'>) {
+  if (!Number.isSafeInteger(c.value) || c.value <= 0) refuse('Enter how much the commission is.');
+  if (c.type === 'percentage' && c.value > FULL) refuse('A percentage cannot be more than 100%.');
+}
+/** Sets the commission for one referral, or goes back to the company's rule with null. */
+export function setCommission(db: Db, actorId: string, id: string, input: NonNullable<Referral['commission']> | null): Db {
+  const r = find(db.referrals, id);
+  const actor = admin(db, actorId, 'rules.create', r.companyId);
+  if (['lost', 'not_eligible'].includes(r.status)) refuse('This referral is closed, so it cannot earn commission.');
+  if (invoicesOf(db, id).length) refuse('Commission is fixed once the client starts paying. To change it, reverse the payment first.');
+  if (input) checkCommission(input);
+  return change(db, (d) => {
+    const x = find(d.referrals, id), was = termsFor(db, r);
+    x.commission = input ?? undefined;
+    const now = termsFor(d, x);
+    log(d, actor.name, 'Set the commission on a referral', id, `${was ? ruleText(was) : 'None'} to ${now ? ruleText(now) : 'none'}${input ? '' : ', the company rule'}`);
   });
 }
 
@@ -214,8 +283,7 @@ export function recordPayment(db: Db, actorId: string, id: string, invoiceAmount
 
 export function addRule(db: Db, actorId: string, input: Omit<CommissionRule, 'id' | 'activeFrom' | 'activeTo'>): Db {
   const actor = admin(db, actorId, 'rules.create', input.companyId);
-  if (!Number.isSafeInteger(input.value) || input.value <= 0) refuse('Enter how much the commission is.');
-  if (input.type === 'percentage' && input.value > 10000) refuse('A percentage cannot be more than 100%.');
+  checkCommission(input);
   if (!Number.isInteger(input.months) || input.months < 0 || input.months > 120) refuse('Enter a number of months between 1 and 120.');
   return change(db, (d) => {
     const at = nowIso();
@@ -235,7 +303,7 @@ export function endRule(db: Db, actorId: string, id: string): Db {
     log(d, actor.name, 'Ended a commission rule', company(rule.companyId).short, `${rule.service ?? 'All services'}: ${ruleText(rule)}`);
   });
 }
-export const ruleText = (r: Pick<CommissionRule, 'type' | 'value'>) => (r.type === 'fixed' ? naira(r.value) : `${r.value / 100}%`);
+export const ruleText = (r: Pick<CommissionRule, 'type' | 'value'>) => (r.type === 'fixed' ? naira(r.value) : percent(r.value));
 
 /* ---------- Admin: withdrawals ---------- */
 

@@ -12,7 +12,7 @@ import { referralCols } from '@/components/portal';
 type Stage = 'all' | 'submitted' | 'progress' | 'won' | 'paid' | 'closed';
 const GROUPS: { id: Stage; label: string; has: ReferralStatus[] | null }[] = [
   { id: 'all', label: 'All', has: null }, { id: 'submitted', label: 'Submitted', has: ['submitted'] },
-  { id: 'progress', label: 'In progress', has: ['contacted', 'inspection', 'quoted'] }, { id: 'won', label: 'Won', has: ['won'] },
+  { id: 'progress', label: 'In progress', has: ['contacted', 'inspection', 'quoted'] }, { id: 'won', label: 'Won', has: ['won', 'part_paid'] },
   { id: 'paid', label: 'Client paid', has: ['paid'] }, { id: 'closed', label: 'Closed', has: ['lost', 'not_eligible'] },
 ];
 export default function MyReferrals() {

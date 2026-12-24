@@ -21,11 +21,13 @@ export default function AdminDashboard() {
   const requested = visibleWithdrawals(db, user).filter((w) => w.status === 'requested');
   const approved = visibleWithdrawals(db, user).filter((w) => w.status === 'approved');
   const flagged = visibleReferrals(db, user).filter((x) => x.flag);
+  const unpaid = visibleReferrals(db, user).filter((x) => x.status === 'won' || x.status === 'part_paid');
   const pending = db.referrers.filter((x) => x.status === 'pending');
   const sum = (l: { amount: number }[]) => naira(l.reduce((n, w) => n + w.amount, 0));
   const todo = [
     may('withdrawals.approve') && requested.length && { n: requested.length, href: '/admin/withdrawals', label: `${requested.length === 1 ? 'Withdrawal' : 'Withdrawals'} to review`, detail: `${sum(requested)} requested` },
     may('withdrawals.pay') && approved.length && { n: approved.length, href: '/admin/withdrawals?status=approved', label: `Approved ${approved.length === 1 ? 'withdrawal' : 'withdrawals'} to pay`, detail: `${sum(approved)} to transfer` },
+    may('referrals.view') && may('invoices.record') && unpaid.length && { n: unpaid.length, href: '/admin/referrals?view=won', label: 'Waiting for the client to pay', detail: 'Record each payment when it comes in' },
     may('referrals.approve') && flagged.length && { n: flagged.length, href: '/admin/referrals?view=flagged', label: `Flagged ${flagged.length === 1 ? 'referral' : 'referrals'} to check`, detail: 'Possible duplicates or existing clients' },
     may('referrers.approve') && pending.length && { n: pending.length, href: '/admin/referrers?status=pending', label: `New ${pending.length === 1 ? 'person' : 'people'} to approve`, detail: pending.map((p) => p.name).join(', ') },
   ].filter((x): x is { n: number; href: string; label: string; detail: string } => !!x);
@@ -46,7 +48,7 @@ export default function AdminDashboard() {
       {may('reports.view') && (
         <>
           <dl className="figures">
-            <div><dt>Revenue from referrals</dt><dd>{nairaShort(r.revenue)}</dd><small>{plural(r.invoices, 'paid invoice')}</small></div>
+            <div><dt>Revenue from referrals</dt><dd>{nairaShort(r.revenue)}</dd><small>{plural(r.payments, 'client payment')}</small></div>
             <div><dt>Referrals sent</dt><dd>{r.sent}</dd><small>by {plural(r.people, 'person', 'people')}</small></div>
             <div><dt>Won</dt><dd>{r.sent ? `${Math.round((r.won / r.sent) * 100)}%` : '–'}</dd><small>{r.won} of {r.sent} sent</small></div>
             <div><dt>Commission owed now</dt><dd>{naira(r.owed)}</dd><small>any period</small></div>

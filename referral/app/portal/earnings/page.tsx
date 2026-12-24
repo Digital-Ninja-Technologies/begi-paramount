@@ -3,8 +3,8 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useMe } from '@/lib/store';
 import { withdrawalBlock } from '@/lib/actions';
-import { balance, earningStatus, newestFirst } from '@/lib/select';
-import { date, naira } from '@/lib/format';
+import { balance, earningStatus, FULL, newestFirst } from '@/lib/select';
+import { date, naira, percent } from '@/lib/format';
 import { company } from '@/lib/config';
 import { EarningPill, Empty, PageHead, Section, Table, Two, WithdrawalPill } from '@/components/ui';
 import { WithdrawDialog } from '@/components/portal';
@@ -30,8 +30,8 @@ export default function Earnings() {
       <Section title="Commission earned" text={`Commission becomes available ${db.settings.holdingDays} days after the client pays.`}>
         <Table label="Commission earned" rows={earnings} href={(e) => `/portal/referrals/${e.referralId}`} empty={<Empty title="No commission yet"><p>You earn commission when a client you referred pays their invoice.</p></Empty>} cols={[
           { head: 'Client', cell: (e) => <Two a={ref(e.referralId).organisation || ref(e.referralId).clientName} b={company(ref(e.referralId).companyId).short} /> },
-          { head: 'Client paid', cell: (e) => date(e.createdAt) },
-          { head: 'Invoice', num: true, cell: (e) => naira(e.invoiceAmount) },
+          { head: 'Date paid', cell: (e) => date(e.createdAt) },
+          { head: 'Client paid', num: true, cell: (e) => <Two a={naira(e.received)} b={e.percent < FULL ? `${percent(e.percent)} of the invoice` : undefined} /> },
           { head: 'Commission', num: true, cell: (e) => <strong>{naira(e.amount)}</strong> },
           { head: 'Status', cell: (e) => { const s = earningStatus(db, e); return s === 'pending' ? <Two a={<EarningPill status={s} />} b={`Until ${date(e.availableAt)}`} /> : <EarningPill status={s} />; } },
         ]} />

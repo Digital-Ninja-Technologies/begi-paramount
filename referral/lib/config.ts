@@ -38,6 +38,7 @@ export const REFERRAL_STATUS: Record<ReferralStatus, { label: string; tone: Tone
   inspection: { label: 'Inspection booked', tone: 'info', help: 'A site visit is booked.' },
   quoted: { label: 'Quote sent', tone: 'info', help: 'The client has a quote to decide on.' },
   won: { label: 'Won', tone: 'good', help: 'The client said yes. Commission follows when they pay.' },
+  part_paid: { label: 'Part paid', tone: 'info', help: 'The client has paid part of the invoice. The rest of the commission follows when they pay the rest.' },
   paid: { label: 'Client paid', tone: 'good', help: 'The client has paid, so commission has been added.' },
   lost: { label: 'Lost', tone: 'bad', help: 'The client did not go ahead.' },
   not_eligible: { label: 'Not eligible', tone: 'bad', help: 'This referral cannot earn commission.' },
@@ -63,7 +64,7 @@ export const AREAS: Area[] = [
   { id: 'referrals', label: 'Referrals', help: 'Clients and opportunities sent in',
     actions: { view: 'see referrals', edit: 'update a referral’s stage or move it to another company', approve: 'clear or reject flagged referrals', export: 'export referrals' } },
   { id: 'rules', label: 'Commission rules', help: 'What each company pays', sensitive: ['create', 'delete'],
-    actions: { view: 'see commission rules', create: 'add commission rules', delete: 'end commission rules' } },
+    actions: { view: 'see commission rules', create: 'set commission rates, for a company or one referral', delete: 'end commission rules' } },
   { id: 'withdrawals', label: 'Withdrawals', help: 'Requests to be paid', sensitive: ['approve'],
     actions: { view: 'see withdrawal requests', approve: 'approve or reject withdrawals', export: 'export withdrawals for bank transfer' } },
   { id: 'reports', label: 'Reports', help: 'Results by company, person and month',
@@ -74,7 +75,7 @@ export const AREAS: Area[] = [
 
 export interface Special { id: string; label: string; help: string; does: string; requires?: string }
 export const SPECIALS: Special[] = [
-  { id: 'invoices.record', label: 'Record a client payment', help: 'Creates commission for the agent', does: 'record a client payment, which creates commission', requires: 'referrals.view' },
+  { id: 'invoices.record', label: 'Record a client payment', help: 'Creates commission for the agent', does: 'record or reverse a client payment, which changes commission', requires: 'referrals.view' },
   { id: 'withdrawals.pay', label: 'Mark withdrawals as paid', help: 'After the bank transfer is made', does: 'mark withdrawals as paid', requires: 'withdrawals.view' },
   { id: 'bank.view', label: 'View bank details', help: 'Full account numbers of agents', does: 'see full bank account details' },
   { id: 'users.manage', label: 'Manage users and permissions', help: 'Add people and decide their access', does: 'add people and set their permissions' },

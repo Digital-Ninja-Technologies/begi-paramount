@@ -17,7 +17,7 @@ export default function Dashboard() {
   const stages = [
     { id: 'submitted', label: 'Submitted', n: mine.filter((r) => r.status === 'submitted').length },
     { id: 'progress', label: 'In progress', n: mine.filter((r) => ['contacted', 'inspection', 'quoted'].includes(r.status)).length },
-    { id: 'won', label: 'Won, waiting for payment', n: mine.filter((r) => r.status === 'won').length },
+    { id: 'won', label: 'Won, waiting for payment', n: mine.filter((r) => ['won', 'part_paid'].includes(r.status)).length },
     { id: 'paid', label: 'Client paid', n: mine.filter((r) => r.status === 'paid').length },
   ];
   const recent = [...mine].sort((x, y) => lastEvent(y).at.localeCompare(lastEvent(x).at)).slice(0, 5);

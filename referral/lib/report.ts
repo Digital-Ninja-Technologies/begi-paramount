@@ -1,7 +1,7 @@
 import { allocated } from './select';
 import type { CompanyId, Db, Referral } from './types';
 
-const WON = ['won', 'paid'];
+const WON = ['won', 'part_paid', 'paid'];
 /** Figures for a set of referrals. "Sent" and "won" count referrals sent in the period; money counts by the date it moved. */
 export function results(db: Db, referrals: Referral[], since: number, until = Infinity) {
   const inside = (iso: string) => { const t = Date.parse(iso); return t >= since && t < until; };
@@ -11,10 +11,10 @@ export function results(db: Db, referrals: Referral[], since: number, until = In
   const sent = referrals.filter((r) => inside(r.createdAt));
   const earningIds = new Set(all.map((e) => e.id));
   const paidOut = db.withdrawals.filter((w) => w.status === 'paid' && inside(w.paidAt!)).flatMap((w) => w.lines).filter((l) => earningIds.has(l.earningId)).reduce((n, l) => n + l.amount, 0);
-  const revenue = (list: typeof earned) => list.reduce((n, e) => n + e.invoiceAmount, 0);
+  const revenue = (list: typeof earned) => list.reduce((n, e) => n + e.received, 0);
   return {
     sent: sent.length, won: sent.filter((r) => WON.includes(r.status)).length, people: new Set(sent.map((r) => r.referrerId)).size,
-    invoices: earned.length, revenue: revenue(earned), commission: earned.reduce((n, e) => n + e.amount, 0),
+    payments: earned.length, revenue: revenue(earned), commission: earned.reduce((n, e) => n + e.amount, 0),
     owed: all.reduce((n, e) => n + e.amount - allocated(db, e.id, 'paid'), 0), paidOut,
     byCompany: [...new Set(referrals.map((r) => r.companyId))].map((id: CompanyId) => ({
       id, sent: sent.filter((r) => r.companyId === id).length, won: sent.filter((r) => r.companyId === id && WON.includes(r.status)).length,

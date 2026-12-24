@@ -8,8 +8,8 @@ import { date, naira } from '@/lib/format';
 import { Empty, ExportButton, PageHead, ReferralPill, Table, Tabs, Two } from '@/components/ui';
 import { Need } from '@/components/shell';
 
-type View = 'all' | 'flagged' | 'open' | 'won' | 'closed';
-const VIEWS: { id: View; label: string }[] = [{ id: 'all', label: 'All' }, { id: 'flagged', label: 'Needs review' }, { id: 'open', label: 'In progress' }, { id: 'won', label: 'Won and paid' }, { id: 'closed', label: 'Closed' }];
+type View = 'all' | 'flagged' | 'open' | 'won' | 'paid' | 'closed';
+const VIEWS: { id: View; label: string }[] = [{ id: 'all', label: 'All' }, { id: 'flagged', label: 'Needs review' }, { id: 'open', label: 'In progress' }, { id: 'won', label: 'Waiting for payment' }, { id: 'paid', label: 'Paid' }, { id: 'closed', label: 'Closed' }];
 export default function Page() { return <Need any={['referrals.view']}><Referrals /></Need>; }
 function Referrals() {
   const { db, user, covers } = useAdmin();
@@ -17,7 +17,7 @@ function Referrals() {
   const [view, setView] = useState<View>(VIEWS.some((v) => v.id === asked) ? asked : 'all'), [q, setQ] = useState(''), [co, setCo] = useState('');
   const name = (id: string) => db.referrers.find((r) => r.id === id)!.name;
   const base = newestFirst(visibleReferrals(db, user)).filter((r) => (!co || r.companyId === co) && `${r.id} ${r.clientName} ${r.organisation} ${r.phone} ${r.email} ${name(r.referrerId)}`.toLowerCase().includes(q.toLowerCase().trim()));
-  const of = (v: View) => base.filter((r) => v === 'all' || (v === 'flagged' ? !!r.flag : v === 'open' ? !r.flag && ['submitted', 'contacted', 'inspection', 'quoted'].includes(r.status) : v === 'won' ? ['won', 'paid'].includes(r.status) : ['lost', 'not_eligible'].includes(r.status)));
+  const of = (v: View) => base.filter((r) => v === 'all' || (v === 'flagged' ? !!r.flag : v === 'open' ? !r.flag && ['submitted', 'contacted', 'inspection', 'quoted'].includes(r.status) : v === 'won' ? ['won', 'part_paid'].includes(r.status) : v === 'paid' ? r.status === 'paid' : ['lost', 'not_eligible'].includes(r.status)));
   const rows = of(view), companies = COMPANIES.filter((c) => covers(c.id));
   return (
     <>

@@ -15,6 +15,14 @@ export function toKobo(text: string): number | null {
   const kobo = Math.round(Number(clean) * 100);
   return kobo > 0 && Number.isSafeInteger(kobo) ? kobo : null;
 }
+/** Reads "2.5" or "2.5%" into basis points; null when it is not a positive percentage. */
+export function toBasisPoints(text: string): number | null {
+  const clean = text.replace(/[%\s]/g, '');
+  return /^\d+(\.\d{1,2})?$/.test(clean) ? Math.round(Number(clean) * 100) || null : null;
+}
+export const percent = (basisPoints: number) => `${basisPoints / 100}%`;
+/** The calendar day in Lagos, as 2026-12-24. */
+export const day = (at: string | number = Date.now()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Lagos' }).format(new Date(at));
 const d = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Africa/Lagos' });
 const dt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Africa/Lagos' });
 export const date = (iso: string) => d.format(new Date(iso));
