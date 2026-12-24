@@ -22,4 +22,4 @@
 ## Other
 - [ ] News page: in the PRD, but left out because it was removed from the Begi Group site
 - [ ] BFM and Begi Clean links when their sites go live; Gavikina Energy's own domain
-- [ ] Adobe Hebrew web licence, or approve Crimson Pro
+- [ ] TT Commons and Bahnschrift web font licences, or approve the stand-ins (same on all Begi websites)

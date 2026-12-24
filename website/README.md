@@ -46,4 +46,4 @@ Any page opened with `?ref=CODE` keeps the code for 90 days and sends it with ev
 
 ## Brand
 
-Logo blue `#2856A4` and green `#3AAA35`. The angled top on photos follows the arrow in the logo, and the hanging tabs come from the brand stationery. The guide's typeface, Adobe Hebrew, needs a web licence, so Crimson Pro stands in for headings.
+Logo blue `#2856A4` and green `#3AAA35`. The angled top on photos follows the arrow in the logo, and the hanging tabs come from the brand stationery. Fonts match the Begi Group website and are the same on every Begi website: Plus Jakarta Sans for headings and Barlow for body text, standing in for TT Commons and Bahnschrift until web licences are bought.

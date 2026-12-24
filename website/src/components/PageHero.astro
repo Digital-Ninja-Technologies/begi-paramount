@@ -26,7 +26,7 @@ const { title, lead, image, alt = '' } = Astro.props;
   .photo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); padding-block: 0; align-items: center; min-height: min(620px, 80vh); }
   .photo .copy { padding-block: 5rem 3.5rem; }
   .photo .tabs { right: calc(50% + 2rem); }
-  .photo h1 { font-size: clamp(2.5rem, 3.6vw + 0.8rem, 4rem); }
+  .photo h1 { font-size: clamp(2.2rem, 2.8vw + 0.9rem, 3.2rem); }
   .shot { align-self: end; width: calc(100% + var(--gutter)); max-width: none; height: min(560px, 74vh); object-fit: cover; clip-path: var(--roof); }
   @media (max-width: 860px) {
     .photo { grid-template-columns: minmax(0, 1fr); gap: 0; }
