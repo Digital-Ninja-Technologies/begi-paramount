@@ -16,7 +16,7 @@ const { contact } = site;
     </div>
     <div>
       <h2>Company</h2>
-      <ul>{nav.filter((n) => !n.menu).map((n) => <li><a href={n.href}>{n.label}</a></li>)}<li><a href="/request-a-quote">Request a quote</a></li></ul>
+      <ul>{nav.filter((n) => !n.menu).map((n) => <li><a href={n.href}>{n.label}</a></li>)}<li><a href="/request-a-quote">Request a quote</a></li><li><a href={site.referral.dashboard}>Agent dashboard</a></li></ul>
     </div>
     <div>
       <h2>Sister companies</h2>

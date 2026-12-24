@@ -16,6 +16,10 @@
 - [ ] Division descriptions. The scope comes from the client's message of 24 December 2026; the explanations are ours
 - [ ] Completed projects, with permission to name the clients
 
+## Agents and referral
+- [ ] Commission rates and rules. The site states none until they are agreed
+- [ ] Replace the "opening soon" page with the real dashboard when it is live
+
 ## Images
 - [ ] All six photos are AI-generated illustrations. Replace with real photos of goods, sites and vehicles
 

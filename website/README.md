@@ -40,9 +40,13 @@ The "Completed projects" section appears on `/projects` once the first project i
 
 Any page opened with `?ref=CODE` keeps the code for 90 days and sends it with every form (PRD 14).
 
-## Reserved address
+## Agent dashboard
 
-`/referral` belongs to the referral platform and agent portal, whose code will live in [`../referral`](../referral). Don't add a page at that path here.
+`/referral` belongs to the agent dashboard, whose code lives in [`../referral`](../referral). Until it is live, `src/pages/referral.astro` shows an "opening soon" page there. When the dashboard goes live:
+
+1. Delete `src/pages/referral.astro`. Static files win over rewrites, so it would hide the dashboard.
+2. Set the dashboard and sign-up addresses in `site.referral` (`src/data/site.ts`). The top bar, homepage section and footer all use them.
+3. Add the rewrite that sends `/referral` to the dashboard's deployment.
 
 ## Brand
 

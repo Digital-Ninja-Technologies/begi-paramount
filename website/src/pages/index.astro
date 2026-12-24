@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
 import DivisionGrid from '../components/DivisionGrid.astro';
+import AgentBand from '../components/AgentBand.astro';
 import Tbc from '../components/Tbc.astro';
 import port from '../assets/port.jpg';
 import oem from '../assets/oem.jpg';
@@ -56,6 +57,8 @@ const buyers = [
       <div class="actions"><a class="btn" href="/partner-with-us?type=oem">See OEM opportunities</a></div>
     </div>
   </section>
+
+  <AgentBand />
 
   <section class="band industries">
     <h2>Industries we serve<Tbc show={!industriesConfirmed} /></h2>
