@@ -1,6 +1,7 @@
 ---
 // Agents and referral. States no commission rates or rules: they are not agreed yet.
-import { site } from '../data/site';
+import { site, sisterCompanies } from '../data/site';
+const companies = new Intl.ListFormat('en-GB').format(sisterCompanies.map((c) => c.name));
 const steps = [
   { title: 'Sign up', text: 'Register as an agent. We review each application before opening an account.' },
   { title: 'Refer a client', text: 'Send us an organisation that needs supply, a contract, a project or vehicles.' },
@@ -12,6 +13,7 @@ const steps = [
     <div>
       <h2>Know an organisation we should work with?</h2>
       <p class="lead">Become a Begi Paramount agent. Introduce clients to any of our five divisions and keep track of every referral in one place.</p>
+      <p class="group">You can also refer clients to our sister companies: {companies}.</p>
       <div class="actions">
         <a class="btn" href={site.referral.signUp}>Become an agent</a>
         <a class="btn line" href={site.referral.dashboard}>Open the dashboard</a>
@@ -25,6 +27,7 @@ const steps = [
   .agents { background: var(--navy); color: #c4cde0; }
   h2, h3 { color: #fff; }
   .lead { color: #c4cde0; margin-top: 1.25rem; }
+  .group { margin-top: 1rem; }
   .btn { background: #fff; border-color: #fff; color: var(--navy); }
   .btn:hover { background: var(--tint); border-color: var(--tint); color: var(--navy); }
   .btn.line { background: transparent; color: #fff; }
