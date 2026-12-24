@@ -1,5 +1,5 @@
 ---
-import { nav } from '../data/site';
+import { nav, site } from '../data/site';
 import { divisions } from '../data/divisions';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const current = (href: string) => (path === href ? 'page' : path.startsWith(href + '/') ? 'true' : undefined);
@@ -21,7 +21,10 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(href
         <li><a href={item.href} aria-current={current(item.href)}>{item.label}</a></li>
       ))}
     </ul>
-    <a class="btn" href="/request-a-quote">Request a quote</a>
+    <div class="ctas">
+      <a class="btn line" href={site.referral.dashboard} aria-current={current('/referral')}>Agent dashboard</a>
+      <a class="btn" href="/request-a-quote">Request a quote</a>
+    </div>
   </nav>
 </header>
 
@@ -43,11 +46,13 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(href
   .sub { display: none; position: absolute; top: 100%; left: -1.25rem; background: #fff; border: 1px solid var(--line); border-top: 5px solid var(--blue); border-radius: 0 0 16px 16px; padding: 0.6rem 0; box-shadow: 0 18px 36px rgb(19 35 74 / 14%); }
   .sub a { display: block; padding: 0.7rem 1.25rem; }
   .sub a:hover { background: var(--tint); }
+  .ctas { display: flex; gap: 0.6rem; }
+  .ctas .btn { padding-inline: 1.1rem; white-space: nowrap; }
   .menu-btn { display: none; font: 700 0.95rem/1 var(--head); color: var(--blue); background: #fff; border: 2px solid var(--blue); border-radius: 0 0 12px 12px; min-height: 44px; padding: 0 1rem; cursor: pointer; }
   .has-sub.open .sub { display: block; }
 
-  @media (min-width: 1161px) { .has-sub:hover .sub { display: block; } }
-  @media (max-width: 1160px) {
+  @media (min-width: 1281px) { .has-sub:hover .sub { display: block; } }
+  @media (max-width: 1280px) {
     .menu-btn { display: block; }
     nav { display: none; position: absolute; inset: var(--header) 0 auto; height: auto; max-height: calc(100dvh - var(--header)); overflow-y: auto; background: #fff; padding: 0.5rem var(--gutter) 1.75rem; border-bottom: 1px solid var(--line); box-shadow: 0 18px 36px rgb(19 35 74 / 14%); }
     nav.open { display: block; }
@@ -58,7 +63,8 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(href
     .sub-btn { display: none; }
     .sub { display: block; position: static; border: 0; box-shadow: none; padding: 0 0 0.75rem 1rem; }
     .sub a { padding: 0.65rem 0; white-space: normal; color: var(--muted); }
-    nav .btn { width: 100%; margin-top: 1.25rem; }
+    .ctas { flex-wrap: wrap; margin-top: 1.25rem; }
+    .ctas .btn { flex: 1 1 200px; }
   }
   @media (max-width: 860px) { .brand img { width: 150px; } }
 </style>

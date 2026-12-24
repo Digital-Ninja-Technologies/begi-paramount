@@ -1,0 +1,42 @@
+---
+// Agents and referral. States no commission rates or rules: they are not agreed yet.
+import { site } from '../data/site';
+const steps = [
+  { title: 'Sign up', text: 'Register as an agent. We review each application before opening an account.' },
+  { title: 'Refer a client', text: 'Send us an organisation that needs supply, a contract, a project or vehicles.' },
+  { title: 'Follow the progress', text: 'See where each referral stands, and your commission, in your dashboard.' },
+];
+---
+<section class="band agents" id="agents">
+  <div class="split">
+    <div>
+      <h2>Know an organisation we should work with?</h2>
+      <p class="lead">Become a Begi Paramount agent. Introduce clients to any of our five divisions and keep track of every referral in one place.</p>
+      <div class="actions">
+        <a class="btn" href={site.referral.signUp}>Become an agent</a>
+        <a class="btn line" href={site.referral.dashboard}>Open the dashboard</a>
+      </div>
+    </div>
+    <ol>{steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
+  </div>
+</section>
+
+<style>
+  .agents { background: var(--navy); color: #c4cde0; }
+  h2, h3 { color: #fff; }
+  .lead { color: #c4cde0; margin-top: 1.25rem; }
+  .btn { background: #fff; border-color: #fff; color: var(--navy); }
+  .btn:hover { background: var(--tint); border-color: var(--tint); color: var(--navy); }
+  .btn.line { background: transparent; color: #fff; }
+  .btn.line:hover { background: var(--blue); border-color: #fff; color: #fff; }
+  /* Three steps rising like the bars in the logo */
+  ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; align-items: end; }
+  li { border-top: 14px solid var(--green); border-radius: 0; background: rgb(255 255 255 / 7%); padding: 1.4rem 1.25rem 1.5rem; height: 100%; }
+  li:nth-child(1) { margin-top: 4.5rem; height: calc(100% - 4.5rem); }
+  li:nth-child(2) { margin-top: 2.25rem; height: calc(100% - 2.25rem); }
+  li p { margin-top: 0.5rem; }
+  @media (max-width: 1080px) {
+    ol { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+    ol li:nth-child(n) { margin-top: 0; height: auto; border-top-width: 6px; }
+  }
+</style>
