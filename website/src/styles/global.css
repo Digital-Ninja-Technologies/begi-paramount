@@ -1,0 +1,103 @@
+@import '@fontsource/plus-jakarta-sans/600.css';
+@import '@fontsource/plus-jakarta-sans/700.css';
+@import '@fontsource/plus-jakarta-sans/800.css';
+@import '@fontsource/barlow/400.css';
+@import '@fontsource/barlow/500.css';
+@import '@fontsource/barlow/600.css';
+
+/*
+  Begi Paramount brand: logo blue #2856A4 and green #3AAA35, navy from the brand
+  mock-ups. Fonts are the same on every Begi website: TT Commons for headings and
+  Bahnschrift for body text, with Plus Jakarta Sans and Barlow standing in until
+  web licences are bought.
+*/
+:root {
+  --blue: #2856a4;
+  --blue-deep: #1c3f7d;
+  --green: #3aaa35;
+  --green-text: #23761f;
+  --navy: #13234a;
+  --ink: #1a2238;
+  --muted: #545d73;
+  --line: #d9dfea;
+  --tint: #edf2fa;
+
+  --head: 'TT Commons', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --body: 'Bahnschrift', 'Barlow', system-ui, sans-serif;
+
+  --gutter: max(1.25rem, calc((100vw - 1240px) / 2));
+  --header: 84px;
+  /* The arrow roof of the logo mark, used to crop photographs */
+  --roof: polygon(0 24%, 42% 0, 100% 33%, 100% 100%, 0 100%);
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 1rem); -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 1.0625rem/1.6 var(--body); color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img, svg { max-width: 100%; display: block; height: auto; }
+a { color: var(--blue); text-underline-offset: 3px; }
+a:hover { color: var(--blue-deep); }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+
+h1, h2, h3 { font-family: var(--head); font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; color: var(--navy); margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.25rem, 4vw + 1rem, 3.9rem); }
+h2 { font-size: clamp(1.75rem, 2.2vw + 1rem, 2.6rem); }
+h3 { font-size: 1.3rem; line-height: 1.25; letter-spacing: -0.01em; }
+p { margin: 0 0 1em; max-width: 68ch; text-wrap: pretty; }
+p:last-child { margin-bottom: 0; }
+.lead { font-size: 1.2rem; line-height: 1.55; color: var(--muted); max-width: 54ch; }
+
+.band { padding: clamp(3.5rem, 7vw, 6.5rem) var(--gutter); }
+.tint { background: var(--tint); }
+.blue { background: var(--blue); color: #e6eefb; }
+.blue h1, .blue h2, .blue h3 { color: #fff; }
+.blue .lead { color: #e6eefb; }
+.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 6vw, 5.5rem); align-items: start; }
+.head { display: grid; gap: 1rem; margin-bottom: clamp(2rem, 4vw, 3.25rem); }
+.actions { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 2rem; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0.7rem 1.5rem; font: 700 0.98rem/1.2 var(--head); text-decoration: none; border: 2px solid var(--blue); border-radius: 0 0 14px 14px; background: var(--blue); color: #fff; cursor: pointer; transition: background 0.15s, color 0.15s; }
+.btn:hover { background: var(--blue-deep); border-color: var(--blue-deep); color: #fff; }
+.btn:disabled { opacity: 0.6; cursor: progress; }
+.btn.line { background: transparent; color: var(--blue); }
+.btn.line:hover { background: var(--tint); color: var(--blue-deep); }
+.blue .btn { background: #fff; border-color: #fff; color: var(--blue); }
+.blue .btn:hover { background: var(--tint); border-color: var(--tint); }
+.blue .btn.line { background: transparent; color: #fff; }
+.blue .btn.line:hover { background: var(--blue-deep); }
+
+/* Definition-style rows, used for scope, industries and company facts */
+.rows { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--navy); }
+.rows > * { display: grid; gap: 0.35rem 2rem; padding: 1.35rem 0; border-bottom: 1px solid var(--line); }
+.rows p { color: var(--muted); }
+.ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
+.ticks li { padding-left: 1.6rem; position: relative; }
+.ticks li::before { content: ''; position: absolute; left: 0; top: 0.35em; width: 0.85rem; height: 0.7rem; background: var(--green); clip-path: polygon(0 45%, 45% 0, 100% 45%, 100% 100%, 0 100%); }
+
+.tbc { display: inline-block; vertical-align: middle; margin-left: 0.4rem; font: 600 0.8125rem/1 var(--body); letter-spacing: 0; padding: 0.3rem 0.5rem; background: #fff1b8; color: #5f4800; border: 1px dashed #b98f00; }
+
+.form { display: grid; gap: 1.25rem; }
+.form .row { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.field { display: grid; gap: 0.4rem; align-content: start; }
+.field label { font-weight: 600; }
+.field small { font-size: 0.875rem; color: var(--muted); }
+.field input, .field select, .field textarea { font: inherit; font-size: 1rem; color: var(--ink); background: #fff; border: 1px solid #7f8aa3; border-radius: 0; padding: 0.75rem 0.85rem; width: 100%; min-height: 50px; }
+.field select { appearance: none; padding-right: 2.75rem; text-overflow: ellipsis; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2313234A' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 1.1rem center; }
+.field textarea { min-height: 150px; resize: vertical; }
+.field input[type='file'] { padding: 0.65rem; }
+::placeholder { color: #6b748a; opacity: 1; }
+.check { display: flex; gap: 0.7rem; align-items: flex-start; font-size: 0.95rem; }
+.check input { flex: none; margin: 0.2rem 0 0; width: 1.2rem; height: 1.2rem; accent-color: var(--blue); }
+.form-status { padding: 1rem 1.1rem; max-width: none; font-weight: 500; }
+.form-status[data-kind='ok'] { background: #e4f5e3; color: #1c5a19; }
+.form-status[data-kind='warn'] { background: #fff1b8; color: #5f4800; }
+.form-status[data-kind='error'] { background: #fde8e6; color: #8a2216; }
+
+.skip { position: absolute; left: 1rem; top: -5rem; background: #fff; padding: 0.7rem 1rem; z-index: 100; }
+.skip:focus { top: 1rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (min-width: 760px) { .rows > * { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); align-items: baseline; } }
+@media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); } :root { --header: 72px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+@media print { .site-header, .site-footer, .cta-band, .actions { display: none !important; } .band { padding-block: 1rem; } }

@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import DivisionGrid from '../../components/DivisionGrid.astro';
+import { divisions, type Division } from '../../data/divisions';
+
+export function getStaticPaths() {
+  return divisions.map((d) => ({ params: { slug: d.slug }, props: { d } }));
+}
+const { d } = Astro.props as { d: Division };
+---
+<Base title={d.name} description={`${d.summary} ${d.intro}`}>
+  <PageHero title={d.name} lead={d.headline} image={d.image} alt={d.alt}>
+    <div class="actions"><a class="btn" href={d.cta.href}>{d.cta.label}</a></div>
+  </PageHero>
+
+  <section class="band">
+    <div class="head">
+      <h2>What it covers</h2>
+      <p class="lead">{d.intro}</p>
+    </div>
+    <ul class="rows">
+      {d.covers.map((c) => <li><h3>{c.title}</h3><p>{c.text}</p></li>)}
+    </ul>
+  </section>
+
+  <section class="band blue">
+    <div class="split">
+      <div>
+        <h2>Who it is for</h2>
+        <ul class="ticks">{d.serves.map((s) => <li>{s}</li>)}</ul>
+      </div>
+      <div>
+        <h2>What to send us</h2>
+        <ul class="ticks">{d.brief.map((s) => <li>{s}</li>)}</ul>
+        <div class="actions"><a class="btn" href={d.cta.href}>{d.cta.label}</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="head"><h2>Our other divisions</h2></div>
+    <DivisionGrid except={d.slug} />
+  </section>
+</Base>
+
+<style>
+  .ticks { margin-top: 1.75rem; font-size: 1.15rem; }
+</style>

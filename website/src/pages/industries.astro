@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Tbc from '../components/Tbc.astro';
+import { industries, industriesConfirmed } from '../data/industries';
+import { bySlug } from '../data/divisions';
+---
+<Base title="Industries and sectors" description="The industries and sectors Begi Paramount supplies, from government and education to energy, construction and manufacturing.">
+  <PageHero title="Industries and sectors we serve" lead="What each sector usually needs from us, and the divisions that handle it.">
+    <p class="note"><Tbc show={!industriesConfirmed} label="Proposed list, to confirm" /></p>
+  </PageHero>
+  <section class="band first">
+    <ul class="rows">
+      {industries.map((i) => (
+        <li>
+          <h2>{i.name}</h2>
+          <div>
+            <p>{i.needs}</p>
+            <p class="links">{i.divisions.map((s) => <a href={`/divisions/${s}`}>{bySlug(s).name}</a>)}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <CtaBand title="Work in a sector not listed here?" text="Tell us what you need. If it can be sourced, supplied or managed under contract, we will tell you how we would do it." />
+</Base>
+
+<style>
+  .first { padding-top: 0; }
+  .note { margin-top: 1rem; margin-left: -0.4rem; }
+  h2 { font-size: 1.35rem; }
+  .rows p { color: var(--ink); }
+  .links { display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem; }
+</style>
