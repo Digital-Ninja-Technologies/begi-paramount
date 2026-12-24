@@ -68,7 +68,7 @@ function One() {
         <Field label="New stage" hint={REFERRAL_STATUS[stage].help}>{(p) => <select {...p} value={stage} onChange={(e) => setStage(e.target.value as ReferralStatus)}>{stages.map((s) => <option key={s} value={s}>{REFERRAL_STATUS[s].label}</option>)}</select>}</Field>
         <Field label={stage === 'lost' || stage === 'not_eligible' ? 'Reason' : 'Note (optional)'} hint={`${agent.name} will see this.`}>{(p) => <textarea {...p} name="note" placeholder="What happened?" />}</Field>
       </FormDialog>
-      <FormDialog open={ask === 'pay'} onClose={close} title="Record client payment" confirm="Record payment" text={open ? <p>The client has paid {percent(open.paid)} of the {naira(open.total)} invoice so far.</p> : <p>Do this only when the client has paid. Once Odoo is connected, it happens by itself.</p>} submit={(f) => {
+      <FormDialog open={ask === 'pay'} onClose={close} title="Record client payment" confirm="Record payment" text={open ? <p>The client has paid {percent(open.paid)} of the {naira(open.total)} invoice so far.</p> : <p>Do this only when the client has paid. It adds commission for the agent.</p>} submit={(f) => {
         if (!total) return 'Enter the invoice total as a number, such as 1,200,000.';
         if (!paid) return 'Enter the percentage as a number, such as 50.';
         return run((d) => recordPayment(d, user.id, r.id, { invoiceTotal: total, paid, paidOn: String(f.get('paidOn')) }), 'Payment recorded and commission added.');

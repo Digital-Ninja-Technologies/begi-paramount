@@ -213,7 +213,7 @@ export interface Payment {
   /** The day they paid, as 2026-12-24. */
   paidOn: string;
 }
-/** Stands in for the Odoo payment check (PRD 14.4) where a payment has to be recorded by hand. */
+/** Payments are entered by an admin. Each one adds the matching share of the commission. */
 export function recordPayment(db: Db, actorId: string, id: string, input: Payment): Db {
   const r = find(db.referrals, id);
   const actor = admin(db, actorId, 'invoices.record', r.companyId);

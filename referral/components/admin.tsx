@@ -31,7 +31,7 @@ export function WithdrawalActions({ w }: { w: Withdrawal }) {
         <Field label="Reason" hint={`${who.name} will see this.`}>{(p) => <textarea {...p} name="reason" placeholder="What is wrong, and what they should do next" />}</Field>
       </FormDialog>
       <FormDialog open={ask === 'pay'} onClose={close} title={`Mark ${naira(w.amount)} as paid?`} confirm="Mark as paid" text={<p>Only do this after the transfer to {account} has gone through.</p>} submit={(f) => run((d) => markPaid(d, user.id, w.id, String(f.get('reference'))), `${w.id} marked as paid.`)}>
-        <Field label="Transfer reference">{(p) => <input {...p} name="reference" placeholder="From your bank or Odoo" />}</Field>
+        <Field label="Transfer reference">{(p) => <input {...p} name="reference" placeholder="From your bank" />}</Field>
       </FormDialog>
     </div>
   );
