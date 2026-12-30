@@ -1,0 +1,60 @@
+{
+  "root": true,
+  "$schema": "https://biomejs.dev/schemas/2.6.3/schema.json",
+  "vcs": {
+    "enabled": false,
+    "clientKind": "git",
+    "useIgnoreFile": false
+  },
+  "files": {
+    "ignoreUnknown": false,
+    "includes": [
+      "apps/referral-portal/src/**/*",
+      "packages/*/src/**/*",
+      "packages/*/tests/**/*",
+      "scripts/**/*",
+      "apps/referral-portal/vite.config.ts",
+      "apps/referral-portal/vitest.config.ts",
+      "!**/src/routeTree.gen.ts",
+      "!**/*.css",
+      "!**/*.astro",
+      "!**/packages/ui/src/components/**/*",
+      "!**/dist/**/*",
+      "!**/.astro/**/*",
+      "!**/.turbo/**/*",
+      "!**/node_modules/**/*"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space"
+  },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "a11y": {
+        "useButtonType": "warn",
+        "noLabelWithoutControl": "warn",
+        "useSemanticElements": "warn",
+        "useAriaPropsSupportedByRole": "warn"
+      },
+      "suspicious": {
+        "noArrayIndexKey": "warn",
+        "useIterableCallbackReturn": "warn"
+      }
+    }
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "double"
+    }
+  }
+}

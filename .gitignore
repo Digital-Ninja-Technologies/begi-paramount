@@ -1,7 +1,14 @@
 node_modules/
 dist/
 .astro/
+.turbo/
+.tanstack/
+.vercel/
+.ui-verify/
 .env
 .env.*
 !.env.example
 .DS_Store
+coverage/
+test-results/
+startup.txt

@@ -1,0 +1,119 @@
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/plus-jakarta-sans/800.css";
+@import "@fontsource/barlow/400.css";
+@import "@fontsource/barlow/500.css";
+@import "@fontsource/barlow/600.css";
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@source "../../../apps/referral-portal/src/**/*.{ts,tsx}";
+@source "../**/*.{ts,tsx}";
+
+@theme inline {
+  --color-brand-blue: #2856a4;
+  --color-brand-blue-deep: #1c3f7d;
+  --color-brand-green: #3aaa35;
+  --color-brand-green-text: #23761f;
+  --color-brand-navy: #13234a;
+  --color-brand-ink: #1a2238;
+  --color-brand-muted: #545d73;
+  --color-brand-line: #d9dfea;
+  --color-brand-tint: #edf2fa;
+
+  --font-heading: "TT Commons", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Bahnschrift", "Barlow", system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #1a2238;
+  --card: #ffffff;
+  --card-foreground: #1a2238;
+  --popover: #ffffff;
+  --popover-foreground: #1a2238;
+  --primary: #2856a4;
+  --primary-foreground: #ffffff;
+  --secondary: #edf2fa;
+  --secondary-foreground: #13234a;
+  --muted: #edf2fa;
+  --muted-foreground: #545d73;
+  --accent: #3aaa35;
+  --accent-foreground: #ffffff;
+  --destructive: #8a2216;
+  --border: #d9dfea;
+  --input: #7f8aa3;
+  --ring: #3aaa35;
+  --radius: 0.625rem;
+
+  --sidebar: #13234a;
+  --sidebar-foreground: #cfd9ee;
+  --sidebar-primary: #2856a4;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1d3163;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #2c3f70;
+  --sidebar-ring: #3aaa35;
+}
+
+#nprogress {
+  pointer-events: none;
+}
+
+#nprogress .bar {
+  background: var(--color-brand-green) !important;
+  position: fixed;
+  z-index: 99999 !important;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px !important;
+}
+
+#nprogress .peg {
+  display: block;
+  position: absolute;
+  right: 0;
+  width: 100px;
+  height: 100%;
+  box-shadow:
+    0 0 10px var(--color-brand-green),
+    0 0 5px var(--color-brand-green) !important;
+  opacity: 1;
+  transform: rotate(3deg) translate(0px, -4px);
+}

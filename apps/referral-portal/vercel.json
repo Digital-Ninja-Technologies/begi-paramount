@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/", "destination": "/referral", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/referral/assets/:path*", "destination": "/assets/:path*" },
+    { "source": "/referral/brand/:path*", "destination": "/brand/:path*" },
+    { "source": "/referral", "destination": "/index.html" },
+    { "source": "/referral/:path*", "destination": "/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
