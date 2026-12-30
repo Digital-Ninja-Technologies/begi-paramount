@@ -8,7 +8,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@source "../../../apps/referral/src/**/*.{ts,tsx}";
+@source "../../../apps/referral-portal/src/**/*.{ts,tsx}";
 @source "../**/*.{ts,tsx}";
 
 @theme inline {

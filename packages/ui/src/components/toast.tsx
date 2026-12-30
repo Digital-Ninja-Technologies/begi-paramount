@@ -1,6 +1,6 @@
 import { Toast as ToastPrimitive } from "@base-ui/react/toast";
-import { Button } from "@workspace/ui/components/button";
-import { cn } from "@workspace/ui/lib/utils";
+import { Button } from "@begi/ui/components/button";
+import { cn } from "@begi/ui/lib/utils";
 import {
   CircleCheckIcon,
   InfoIcon,

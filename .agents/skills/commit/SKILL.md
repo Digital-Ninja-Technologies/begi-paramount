@@ -22,7 +22,7 @@ Run what the change touches and fix anything that fails:
 pnpm check      # Biome lint + format
 pnpm typecheck  # TypeScript across apps & packages
 pnpm test       # Vitest across engine, schemas, api-client
-pnpm build      # Production builds for apps/website and apps/referral
+pnpm build      # Production builds for apps/website and apps/referral-portal
 ```
 
 For UI changes, also confirm `pnpm ui:verify` (and any interactive Playwright
@@ -41,6 +41,6 @@ change per commit.
 
 - Types: `feat`, `fix`, `refactor`, `perf`, `style`, `docs`, `test`, `ci`,
   `chore`, `build`.
-- Scopes: `website`, `referral`, `engine`, `schemas`, `api-client`, `ui`, or
+- Scopes: `website`, `referral-portal`, `domain`, `contracts`, `api-client`, `ui`, or
   omit for repo-wide changes.
 - Write multi-line messages with `git commit -F - <<'EOF'`.

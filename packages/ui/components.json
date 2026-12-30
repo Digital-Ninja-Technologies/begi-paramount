@@ -11,11 +11,11 @@
   },
   "iconLibrary": "lucide",
   "aliases": {
-    "components": "@workspace/ui/components",
-    "utils": "@workspace/ui/lib/utils",
-    "hooks": "@workspace/ui/hooks",
-    "lib": "@workspace/ui/lib",
-    "ui": "@workspace/ui/components"
+    "components": "@begi/ui/components",
+    "utils": "@begi/ui/lib/utils",
+    "hooks": "@begi/ui/hooks",
+    "lib": "@begi/ui/lib",
+    "ui": "@begi/ui/components"
   },
   "rtl": false,
   "menuColor": "default",

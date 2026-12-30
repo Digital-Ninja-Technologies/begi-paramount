@@ -1,6 +1,6 @@
 ---
 name: copy-and-voice
-description: Begi Paramount voice and copy rules for every word visitors, agents, referrers, or Begi staff read across apps/website and apps/referral — calm B2B authority, British/Nigerian spelling, sentence case, Naira/kobo and WAT formatting, plain direct labels, no hype, no prose em dashes, and draft placeholder discipline. Load before writing or changing user-facing text.
+description: Begi Paramount voice and copy rules for every word visitors, agents, referrers, or Begi staff read across apps/website and apps/referral-portal — calm B2B authority, British/Nigerian spelling, sentence case, Naira/kobo and WAT formatting, plain direct labels, no hype, no prose em dashes, and draft placeholder discipline. Load before writing or changing user-facing text.
 ---
 
 # Copy and voice
@@ -35,9 +35,9 @@ Load `human-writing` alongside this skill to remove AI-sounding phrasing.
 - **No em dashes (`—`) in user-facing prose.** Use a comma, colon, full stop,
   or parentheses instead.
 - **Currency & numbers:** Nigerian Naira formatted from integer kobo with
-  `naira()` / `nairaShort()` from `@workspace/engine` (`en-NG` grouping).
+  `naira()` / `nairaShort()` from `@begi/domain` (`en-NG` grouping).
 - **Time zone:** `Africa/Lagos` (`WAT`), formatted via `date()` / `dateTime()`
-  from `@workspace/engine`.
+  from `@begi/domain`.
 - **Loading text:** `-ing` plus real ellipsis (`Loading…`, `Saving…`).
 - **Toast / status copy:** Short past tense (`Referral sent.`, `Rule ended.`,
   `Settings saved.`).

@@ -8,23 +8,23 @@ relevant project skill before editing.
 ## Framework quick-notes (Turborepo + Astro 7 + TanStack Router + Base UI)
 
 - **Monorepo packages:** Pure domain logic and tests live in
-  `@workspace/engine` (`packages/engine`), shared Zod schemas live in
-  `@workspace/schemas`, the HTTP client lives in `@workspace/api-client`, and
-  Base UI + Tailwind v4 primitives live in `@workspace/ui`.
+  `@begi/domain` (`packages/domain`), shared Zod schemas live in
+  `@begi/contracts`, the HTTP client lives in `@begi/api-client`, and
+  Base UI + Tailwind v4 primitives live in `@begi/ui`.
 - **Two apps:**
   - `apps/website`: Astro 7 static corporate site (`begiparamount.com`).
     Never add `src/pages/referral.astro` because static files win over the
-    Vercel rewrite to `apps/referral`.
-  - `apps/referral`: Vite 8 + TanStack Router + TanStack Query + TanStack
+    Vercel rewrite to `apps/referral-portal`.
+  - `apps/referral-portal`: Vite 8 + TanStack Router + TanStack Query + TanStack
     Table v9 portal mounted at `/referral` (`VITE_BASE_PATH=/referral`).
-- **Routes & loaders:** Keep route files in `apps/referral/src/routes/` thin
-  (`validateSearch` with `@workspace/schemas` -> module view component). Never
+- **Routes & loaders:** Keep route files in `apps/referral-portal/src/routes/` thin
+  (`validateSearch` with `@begi/contracts` -> module view component). Never
   hand-edit `routeTree.gen.ts`; run
-  `pnpm --filter @workspace/referral generate-routes` after adding, moving, or
+  `pnpm --filter @begi/referral-portal generate-routes` after adding, moving, or
   removing routes.
 - **Money & permissions:** All monetary amounts are integer **kobo** and
   percentages are **basis points** (`250` = `2.5%`). Always check permissions
-  via `can(user, permission, companyId)` from `@workspace/engine`, never by
+  via `can(user, permission, companyId)` from `@begi/domain`, never by
   checking a role name.
 - **Base UI (`@base-ui/react`):**
   - Uses `render={<Element />}` (not `asChild`). Pass `nativeButton={false}`
@@ -33,9 +33,9 @@ relevant project skill before editing.
     `forceOverlay` (with an explicit `overlayClassName`) on nested
     `DialogContent` components.
   - Always use `variant="destructive"` for destructive actions.
-- **CSS layering (`apps/referral/src/styles/app.css`):** Base HTML element
+- **CSS layering (`apps/referral-portal/src/styles/app.css`):** Base HTML element
   resets live inside `@layer base { ... }` so they never override Tailwind v4
-  utilities on `@workspace/ui` components.
+  utilities on `@begi/ui` components.
 - **UI verification is mandatory:** After any UI change, run `pnpm ui:verify`
   (and an interactive Playwright script for authenticated portal/admin views
   or dialogs) and inspect real desktop (`1440×900`) and mobile (`390×844`) PNGs

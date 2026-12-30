@@ -9,12 +9,12 @@
   "files": {
     "ignoreUnknown": false,
     "includes": [
-      "apps/referral/src/**/*",
+      "apps/referral-portal/src/**/*",
       "packages/*/src/**/*",
       "packages/*/tests/**/*",
       "scripts/**/*",
-      "apps/referral/vite.config.ts",
-      "apps/referral/vitest.config.ts",
+      "apps/referral-portal/vite.config.ts",
+      "apps/referral-portal/vitest.config.ts",
       "!**/src/routeTree.gen.ts",
       "!**/*.css",
       "!**/*.astro",

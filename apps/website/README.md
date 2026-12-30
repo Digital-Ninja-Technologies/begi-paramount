@@ -10,9 +10,9 @@ From the repository root:
 
 ```bash
 pnpm install
-pnpm --filter @workspace/website dev       # http://localhost:4321
-pnpm --filter @workspace/website build     # static site in apps/website/dist/
-pnpm --filter @workspace/website preview   # serve the build
+pnpm --filter @begi/website dev       # http://localhost:4321
+pnpm --filter @begi/website build     # static site in apps/website/dist/
+pnpm --filter @begi/website preview   # serve the build
 ```
 
 When deploying on Vercel, set the project's Root Directory to `apps/website`.
@@ -46,7 +46,7 @@ Any page opened with `?ref=CODE` keeps the code for 90 days and sends it with ev
 
 ## Agent dashboard
 
-`/referral` belongs to the agent dashboard, a separate app in [`../referral`](../referral) with its own Vercel project. `vercel.json` sends `/referral` and everything under it to that project. The links in the top bar, homepage section and footer come from `site.referral` (`src/data/site.ts`).
+`/referral` belongs to the agent dashboard, a separate app in [`../referral-portal`](../referral-portal) with its own Vercel project. `vercel.json` sends `/referral` and everything under it to that project. The links in the top bar, homepage section and footer come from `site.referral` (`src/data/site.ts`).
 
 Don't add a page at `src/pages/referral.astro`: static files win over rewrites, so it would hide the dashboard. The rewrites only run on Vercel, so these links give a 404 in local previews.
 

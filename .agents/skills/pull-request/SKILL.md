@@ -20,8 +20,8 @@ git diff --stat origin/main...HEAD
 
 Answer each item (write "None" rather than omitting):
 
-- **Affected**: `apps/website`, `apps/referral`, `packages/engine`,
-  `packages/schemas`, `packages/api-client`, `packages/ui`, or root tooling.
+- **Affected**: `apps/website`, `apps/referral-portal`, `packages/domain`,
+  `packages/contracts`, `packages/api-client`, `packages/ui`, or root tooling.
 - **Data / API**: API contract, kobo/basis-point calculations, or Zod schema
   updates.
 - **Config**: env vars (`VITE_*`, `PUBLIC_*`), `vercel.json` rewrites, or

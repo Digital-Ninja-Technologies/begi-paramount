@@ -1,12 +1,12 @@
 ---
 name: referral-domain
-description: Authoritative business rules for @workspace/engine — integer kobo money, BigInt basis-point proportional part payments, 14-day holding period, 90-day attribution, 48-hour bank change pause, per-user permissions (can(), never role checks), company scoping, last super-admin guard, Gavikina form-only rule, and CSV safety. Load before modifying domain logic, permissions, commission rules, or payment/withdrawal flows.
+description: Authoritative business rules for @begi/domain — integer kobo money, BigInt basis-point proportional part payments, 14-day holding period, 90-day attribution, 48-hour bank change pause, per-user permissions (can(), never role checks), company scoping, last super-admin guard, Gavikina form-only rule, and CSV safety. Load before modifying domain logic, permissions, commission rules, or payment/withdrawal flows.
 ---
 
-# Referral & commission domain (`@workspace/engine`)
+# Referral & commission domain (`@begi/domain`)
 
-All pure business rules live in `packages/engine/src/` and are covered by
-Vitest tests in `packages/engine/tests/{money,permissions}.test.ts`. The
+All pure business rules live in `packages/domain/src/` and are covered by
+Vitest tests in `packages/domain/tests/{money,permissions}.test.ts`. The
 external backend must execute the exact same invariants server-side for both
 reads and writes.
 
@@ -39,7 +39,7 @@ reads and writes.
   `?ref=CODE` into `localStorage` (`begi_paramount_ref`) and sent with enquiry
   forms.
 - **Gavikina Energy is form-only:** `gavikina` intentionally omits `site` in
-  `COMPANIES` (`packages/engine/src/config.ts`). Do not render a share link for
+  `COMPANIES` (`packages/domain/src/config.ts`). Do not render a share link for
   Gavikina; agents refer Gavikina clients using the form.
 - **Duplicate detection:** Same phone, email, or organisation for the same
   company flags the later referral. First valid referral wins; flagged
@@ -50,7 +50,7 @@ reads and writes.
 
 - **Never check `user.role` directly.** A role only populates starting
   permissions; permissions are saved **per person**. Always call
-  `can(user, permission, companyId)` from `@workspace/engine`.
+  `can(user, permission, companyId)` from `@begi/domain`.
 - **Company scope (`inScope`):** Users scoped to specific companies cannot
   view or act on referrals/rules/withdrawals touching other companies. For
   multi-company withdrawals, acting requires covering **every** company whose
@@ -63,14 +63,14 @@ reads and writes.
 - **Bank change pause:** Changing bank details pauses withdrawals for 48 hours.
 - **Audit trail:** Every mutation and CSV export appends an immutable
   `AuditEntry`.
-- **CSV safety:** Always export via `csv()` in `packages/engine/src/format.ts`
+- **CSV safety:** Always export via `csv()` in `packages/domain/src/format.ts`
   to neutralise spreadsheet formula injection (`=`, `+`, `-`, `@`).
 
 ## Verification
 
-After any change to `packages/engine`:
+After any change to `packages/domain`:
 
 ```bash
-pnpm --filter @workspace/engine typecheck
-pnpm --filter @workspace/engine test
+pnpm --filter @begi/domain typecheck
+pnpm --filter @begi/domain test
 ```

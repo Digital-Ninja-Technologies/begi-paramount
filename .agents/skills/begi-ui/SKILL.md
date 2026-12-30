@@ -1,6 +1,6 @@
 ---
 name: begi-ui
-description: Begi Paramount UI and UX design system across apps/website and apps/referral — brand palette (blue, blue-deep, green, navy, ink, tint), Plus Jakarta Sans + Barlow typography, hanging-tab corners (--cut), arrow-roof clip-path, CSS layering rules, shared @workspace/ui primitives, mobile 390px hygiene, and Base UI gotchas. Load BEFORE designing, building, or restyling any page, card, table, form, modal, or component.
+description: Begi Paramount UI and UX design system across apps/website and apps/referral-portal — brand palette (blue, blue-deep, green, navy, ink, tint), Plus Jakarta Sans + Barlow typography, hanging-tab corners (--cut), arrow-roof clip-path, CSS layering rules, shared @begi/ui primitives, mobile 390px hygiene, and Base UI gotchas. Load BEFORE designing, building, or restyling any page, card, table, form, modal, or component.
 ---
 
 # Begi Paramount UI & UX design system
@@ -41,15 +41,15 @@ Keep `apps/website/src/styles/global.css` and
   sidebar active items, filter tabs, dialogs, and toast notifications carry
   squared top corners and rounded bottom corners — derived from Begi stationery.
 - **Arrow roof line:** Used to clip corporate photos in `apps/website` and as
-  the angled `::before` accent on `.money` and `.gate-intro` in `apps/referral`.
+  the angled `::before` accent on `.money` and `.gate-intro` in `apps/referral-portal`.
 
-## 3. CSS layering rule (`apps/referral/src/styles/app.css`)
+## 3. CSS layering rule (`apps/referral-portal/src/styles/app.css`)
 
-- `apps/referral/src/styles/app.css` imports `@workspace/ui/globals.css`
+- `apps/referral-portal/src/styles/app.css` imports `@begi/ui/globals.css`
   (Tailwind v4) first.
 - Keep bare HTML element resets (`h1`, `p`, `a`, `input`, `select`, `textarea`,
   `button`, `fieldset`) **inside `@layer base { ... }`**. Unlayered element
-  selectors override Tailwind v4 utility classes used by `@workspace/ui`
+  selectors override Tailwind v4 utility classes used by `@begi/ui`
   primitives (`Dialog`, `AlertDialog`, `Toaster`, `NotFoundPage`).
 - Keep semantic portal classes (`.shell`, `.side`, `.money`, `.table`, `.perm`,
   `.gate`, etc.) intact outside `@layer base`.

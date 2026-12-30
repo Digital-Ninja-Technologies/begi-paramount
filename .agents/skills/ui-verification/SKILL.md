@@ -1,6 +1,6 @@
 ---
 name: ui-verification
-description: Visual QA and screenshot verification for Begi Paramount using `pnpm ui:verify` (Playwright). Load and run after any UI update, new route, layout tweak, dialog change, or responsive update across apps/referral or apps/website.
+description: Visual QA and screenshot verification for Begi Paramount using `pnpm ui:verify` (Playwright). Load and run after any UI update, new route, layout tweak, dialog change, or responsive update across apps/referral-portal or apps/website.
 ---
 
 # UI verification (`pnpm ui:verify`)
@@ -12,8 +12,8 @@ screenshots before finishing.
 ## Prerequisites
 
 1. Check whether the target dev server is already running before starting one:
-   - `apps/referral`: `pnpm --filter @workspace/referral dev` (`http://localhost:3000/referral`)
-   - `apps/website`: `pnpm --filter @workspace/website dev` (`http://localhost:4321`)
+   - `apps/referral-portal`: `pnpm --filter @begi/referral-portal dev` (`http://localhost:3000/referral`)
+   - `apps/website`: `pnpm --filter @begi/website dev` (`http://localhost:4321`)
 2. Install Playwright Chromium once per machine if missing:
    `pnpm playwright:install`
 

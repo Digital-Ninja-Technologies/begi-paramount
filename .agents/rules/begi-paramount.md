@@ -10,14 +10,14 @@ Gavikina Energy.
   Institutional Contracts, Project Contracting & Delivery, OEM Partnerships &
   Distribution, Fleet Management & Mobility Solutions), industries, projects,
   partnerships, and enquiry forms.
-- `apps/referral`: Vite 8 + TanStack Router + TanStack Query + TanStack Table
+- `apps/referral-portal`: Vite 8 + TanStack Router + TanStack Query + TanStack Table
   v9 referral platform and agent/admin portal mounted at `/referral`. Uses a
   browser sample store while `VITE_USE_MOCKS=true`; connects to an external
   backend via `VITE_API_BASE_URL` when `VITE_USE_MOCKS=false`.
-- `packages/engine`: pure domain logic (kobo arithmetic, BigInt basis-point
+- `packages/domain`: pure domain logic (kobo arithmetic, BigInt basis-point
   part payments, commission rules, per-user permissions, company scoping,
   reporting, CSV sanitisation, seed data, and Vitest domain tests).
-- `packages/schemas`: shared Zod v4 validation schemas for forms, API payloads,
+- `packages/contracts`: shared Zod v4 validation schemas for forms, API payloads,
   and router search params.
 - `packages/api-client`: framework-agnostic HTTP client with bearer auth,
   `FormData` support, 401 handling, and structured Zod error parsing.
@@ -43,7 +43,7 @@ Gavikina Energy.
     payments, `can()` permissions, company scoping, Gavikina form-only rule,
     audit trail), `routes-and-ui` (thin TanStack Router routes, `/referral`
     basepath & Vercel rewrite contract, Astro static routes),
-    `api-and-schemas` (`@workspace/api-client`, `@workspace/schemas`, module
+    `api-and-contracts` (`@begi/api-client`, `@begi/contracts`, module
     `api.ts` + `query-options.ts`, mock-to-backend transition).
   - **UI verification & delivery:** `ui-verification` (`pnpm ui:verify` +
     interactive Playwright script for authenticated flows and dialogs),
@@ -55,7 +55,7 @@ Gavikina Energy.
   `site.contact.confirmed` is still `false`.
 - **Money & permissions:** Keep all money in whole kobo and percentages in
   basis points. Always call `can(user, permission, companyId)` from
-  `@workspace/engine` — never branch on role names.
+  `@begi/domain` — never branch on role names.
 - Every change must pass Biome (`pnpm check`), TypeScript (`pnpm typecheck`),
   tests (`pnpm test`), and `pnpm build` for affected packages.
 
@@ -63,9 +63,9 @@ Gavikina Energy.
 
 ```bash
 pnpm dev                                              # turbo dev across apps
-pnpm --filter @workspace/website dev                  # website on :4321
-pnpm --filter @workspace/referral dev                 # portal on :3000/referral
-pnpm --filter @workspace/referral generate-routes     # regenerate routeTree.gen.ts
+pnpm --filter @begi/website dev                  # website on :4321
+pnpm --filter @begi/referral-portal dev                 # portal on :3000/referral
+pnpm --filter @begi/referral-portal generate-routes     # regenerate routeTree.gen.ts
 pnpm typecheck                                        # turbo typecheck
 pnpm test                                             # turbo test (engine, schemas, api-client)
 pnpm check                                            # biome lint + format check
@@ -81,7 +81,7 @@ pnpm playwright:install                               # install Chromium once
 ```text
 apps/
   website/src/         Astro 7 corporate site (components, data, layouts, pages, scripts, styles)
-  referral/src/
+  referral-portal/src/
     components/        shared portal chrome (shell, ui, gate, commission, trail,
                        confirm-provider, async-boundary, catch-boundary)
     lib/               api-client.ts, query-client.ts, store.tsx (review mode)
@@ -90,10 +90,10 @@ apps/
                        users, activity, settings
     routes/            thin TanStack Router file routes (/, /sign-up, /portal/*, /admin/*)
     store/             dialog-store.ts
-    styles/            app.css (imports @workspace/ui/globals.css + portal styles)
+    styles/            app.css (imports @begi/ui/globals.css + portal styles)
 packages/
-  engine/src/          types, config, permissions, format, select, actions, report, seed
-  schemas/src/         Zod v4 schemas + search param validators
+  domain/src/          types, config, permissions, format, select, actions, report, seed
+  contracts/src/       Zod v4 schemas + search param validators
   api-client/src/      HTTP client factory + ApiError
   ui/src/              shared Base UI primitives + Begi Tailwind v4 globals.css
 scripts/
@@ -109,11 +109,11 @@ scripts/
   (body, standing in for Bahnschrift). Keep `apps/website/src/styles/global.css`
   and `packages/ui/src/styles/globals.css` in step.
 - Biome: double quotes, spaces, organized imports. Path aliases `@/` and `#/` in
-  `apps/referral`.
+  `apps/referral-portal`.
 
 ## Environment
 
-`apps/referral/.env.example`:
+`apps/referral-portal/.env.example`:
 - `VITE_API_BASE_URL` (default `http://localhost:4000/api`)
 - `VITE_USE_MOCKS` (`true` for browser review mode, `false` for live backend)
 - `VITE_BASE_PATH` (default `/referral`)

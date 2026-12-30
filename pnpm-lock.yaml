@@ -185,8 +185,20 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@22.20.8)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
 
-  apps/referral:
+  apps/referral-portal:
     dependencies:
+      '@begi/api-client':
+        specifier: workspace:*
+        version: link:../../packages/api-client
+      '@begi/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
+      '@begi/domain':
+        specifier: workspace:*
+        version: link:../../packages/domain
+      '@begi/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       '@hookform/resolvers':
         specifier: ^6.0.0
         version: 6.0.2(@standard-schema/spec@1.1.0)(ajv-formats@2.1.1(ajv@8.21.0))(ajv@8.21.0)(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(zod@4.6.7)
@@ -205,18 +217,6 @@ importers:
       '@tanstack/react-table':
         specifier: ^9.3.1
         version: 9.3.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@workspace/api-client':
-        specifier: workspace:*
-        version: link:../../packages/api-client
-      '@workspace/engine':
-        specifier: workspace:*
-        version: link:../../packages/engine
-      '@workspace/schemas':
-        specifier: workspace:*
-        version: link:../../packages/schemas
-      '@workspace/ui':
-        specifier: workspace:*
-        version: link:../../packages/ui
       lucide-react:
         specifier: ^1.60.0
         version: 1.96.0(@types/react@19.3.4)(react@19.3.1)
@@ -315,7 +315,14 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@22.20.8)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
 
-  packages/engine:
+  packages/contracts:
+    dependencies:
+      '@begi/domain':
+        specifier: workspace:*
+        version: link:../domain
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
     devDependencies:
       typescript:
         specifier: ^7.0.2
@@ -324,14 +331,7 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@22.20.8)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
 
-  packages/schemas:
-    dependencies:
-      '@workspace/engine':
-        specifier: workspace:*
-        version: link:../engine
-      zod:
-        specifier: ^4.6.7
-        version: 4.6.7
+  packages/domain:
     devDependencies:
       typescript:
         specifier: ^7.0.2
