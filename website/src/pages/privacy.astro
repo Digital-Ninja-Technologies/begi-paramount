@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Tbc from '../components/Tbc.astro';
+import { site } from '../data/site';
+---
+<Base title="Privacy notice" description="How Begi Paramount handles personal data sent through this website.">
+  <PageHero title="Privacy notice"><p style="margin:1rem 0 0 -0.4rem"><Tbc label="Draft, needs legal review" /></p></PageHero>
+  <section class="band prose">
+    <p>{site.legalName} handles personal data in line with the Nigeria Data Protection Act 2023. This notice explains what we collect through this website and why.</p>
+    <h2>What we collect</h2>
+    <p>When you send an enquiry, we collect the details you give us: your name, organisation, contact details, what you need and any document you attach. If you arrived through a referral link, your browser keeps the referral code for up to 90 days and sends it with your enquiry, so the referrer can be credited.</p>
+    <h2>How we use it</h2>
+    <p>We use it to respond to your enquiry and prepare quotations. We do not sell your data.</p>
+    <h2>Your rights</h2>
+    <p>You can ask to see, correct or delete your data at any time by emailing <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.</p>
+  </section>
+</Base>
+<style>
+  .prose { padding-top: 0; }
+  .prose h2 { font-size: 1.35rem; margin: 2.25rem 0 0.75rem; }
+</style>

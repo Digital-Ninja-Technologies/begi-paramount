@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import image from '../assets/oem.jpg';
+
+const oem = [
+  { title: 'Authorised distribution', text: 'Appoint us to represent and supply your products in Nigeria.' },
+  { title: 'Direct sourcing', text: 'Supply us for corporate and government orders that call for your products.' },
+  { title: 'Market development', text: 'Work with us to introduce your products to new sectors and buyers.' },
+];
+const others = [
+  { title: 'Distributors', text: 'Add your range to what we supply, or carry products we source.' },
+  { title: 'Contractors', text: 'Join us on a project or tender that needs both supply and specialist work.' },
+  { title: 'Leasing and fleet partners', text: 'Provide vehicles, leasing, maintenance or tracking for the fleets we manage.' },
+];
+---
+<Base title="Partner with us" description="OEM partnerships, authorised distribution and other business opportunities with Begi Paramount in Nigeria.">
+  <PageHero title="Partner with us in Nigeria" lead="For manufacturers looking for a distributor, and for companies that want to work with us on supply and contracts." image={image} alt="Row of new industrial pumps on a factory bench">
+    <div class="actions"><a class="btn" href="#enquiry">Send a partnership enquiry</a></div>
+  </PageHero>
+
+  <section class="band">
+    <div class="split">
+      <div>
+        <h2>For manufacturers and OEMs</h2>
+        <p class="lead" style="margin-top:1.25rem">We buy, distribute and supply for local and international manufacturers. Your products can reach corporate and public-sector buyers through our <a href="/divisions/procurement-general-supply">procurement</a> and <a href="/divisions/government-institutional-contracts">government contracts</a> work.</p>
+      </div>
+      <ul class="rows one">{oem.map((o) => <li><h3>{o.title}</h3><p>{o.text}</p></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="band blue">
+    <h2>Other ways to work together</h2>
+    <ul class="ways">{others.map((o) => <li><h3>{o.title}</h3><p>{o.text}</p></li>)}</ul>
+  </section>
+
+  <section class="band tint" id="enquiry">
+    <div class="split form-split">
+      <div>
+        <h2>Partnership and business enquiries</h2>
+        <p class="lead" style="margin-top:1.25rem">Tell us who you are and what you have in mind.</p>
+      </div>
+      <EnquiryForm kind="partner" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .rows.one > li { grid-template-columns: minmax(0, 1fr); }
+  .ways { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; gap: 2rem 3rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  .ways li { border-top: 5px solid var(--green); padding-top: 1.25rem; }
+  .ways p { margin-top: 0.6rem; }
+  @media (min-width: 861px) { .form-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); } }
+</style>

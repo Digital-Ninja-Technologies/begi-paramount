@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/referral", "destination": "https://begi-paramount-referral.vercel.app/referral" },
+    { "source": "/referral/:path*", "destination": "https://begi-paramount-referral.vercel.app/referral/:path*" }
+  ]
+}

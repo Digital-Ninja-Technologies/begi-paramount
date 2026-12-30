@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import image from '../assets/projects.jpg';
+import { bySlug } from '../data/divisions';
+import { completedProjects } from '../data/company';
+
+const steps = [
+  { title: 'Scope', text: 'We go through the requirement, bill of quantities or award with you and agree what is included.' },
+  { title: 'Procure', text: 'We source the goods and equipment and check them against the specification.' },
+  { title: 'Move', text: 'We coordinate transport, clearing and storage around the work on site.' },
+  { title: 'Deliver', text: 'We deliver, get the work accepted and hand over the paperwork.' },
+];
+const kinds = [
+  { title: 'Supply contracts', text: 'Goods and equipment delivered to one site or many, to the quantities in the contract.' },
+  { title: 'Corporate projects', text: 'Procurement, logistics and delivery managed for a company’s own project team.' },
+  { title: 'Government projects', text: 'Awarded public-sector contracts carried through to completion.' },
+  { title: 'Vehicle programmes', text: 'Fleet purchase, leasing through approved partners, and rollout to field teams.' },
+];
+---
+<Base title="Projects" description="How Begi Paramount manages and delivers corporate and government projects, from procurement and supply to logistics and handover.">
+  <PageHero title="Project capabilities" lead="We manage the buying, the logistics and the contract, so your project has one responsible party." image={image} alt="Mobile crane lowering a crated machine at a construction site">
+    <div class="actions"><a class="btn" href="/request-a-quote?division=project-contracting-delivery">Discuss a project</a></div>
+  </PageHero>
+
+  <section class="band blue">
+    <h2>How we deliver a project</h2>
+    <ol>{steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
+  </section>
+
+  <section class="band">
+    <div class="head"><h2>What we can take on</h2></div>
+    <ul class="rows">{kinds.map((k) => <li><h3>{k.title}</h3><p>{k.text}</p></li>)}</ul>
+  </section>
+
+  {completedProjects.length > 0 && (
+    <section class="band tint">
+      <div class="head"><h2>Completed projects</h2></div>
+      <ul class="rows">
+        {completedProjects.map((p) => (
+          <li><h3>{p.title}</h3><div><p>{p.summary}</p><p>{p.client}, {p.year}. {bySlug(p.division).name}</p></div></li>
+        ))}
+      </ul>
+    </section>
+  )}
+  <CtaBand title="Have a project in mind?" text="Send the scope or bill of quantities and tell us where and when. We will review it and come back to you." href="/request-a-quote?division=project-contracting-delivery" />
+</Base>
+
+<style>
+  ol { list-style: none; margin: 2.75rem 0 0; padding: 0; display: grid; gap: 2rem 0; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  ol li { padding: 1.75rem 1.75rem 0 0; border-top: 5px solid var(--green); }
+  ol p { margin-top: 0.6rem; }
+  @media (max-width: 960px) { ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { ol { grid-template-columns: minmax(0, 1fr); } }
+</style>

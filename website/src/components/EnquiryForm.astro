@@ -1,0 +1,96 @@
+---
+import { site } from '../data/site';
+import { divisions } from '../data/divisions';
+interface Props { kind: 'quote' | 'partner' | 'contact' }
+const { kind } = Astro.props;
+const id = (name: string) => `${kind}-${name}`;
+const success = {
+  quote: 'Thank you. We have received your request and will reply with a quotation or questions.',
+  partner: 'Thank you. We have received your proposal and will be in touch.',
+  contact: 'Thank you. We have received your message and will be in touch.',
+}[kind];
+const button = { quote: 'Send request', partner: 'Send partnership enquiry', contact: 'Send message' }[kind];
+---
+<form class="form" data-enquiry action={site.formsEndpoint || undefined} method="post" enctype="multipart/form-data" data-fallback-email={site.contact.email} data-success={success}>
+  <input type="hidden" name="form" value={kind} />
+  <input type="hidden" name="ref" value="" />
+
+  {kind === 'quote' && (
+    <Fragment>
+      <div class="field">
+        <label for={id('division')}>Division</label>
+        <select id={id('division')} name="division" required data-prefill="division">
+          <option value="">Choose one</option>
+          {divisions.map((d) => <option value={d.slug}>{d.name}</option>)}
+          <option value="not-sure">Not sure</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for={id('need')}>What do you need?</label>
+        <textarea id={id('need')} name="need" required placeholder="e.g. 20 office desks, 3 diesel generators (100 kVA), or a short description of the project"></textarea>
+      </div>
+      <div class="row">
+        <div class="field"><label for={id('quantity')}>Quantity</label><input id={id('quantity')} name="quantity" required placeholder="e.g. 20 units, or see attached" /></div>
+        <div class="field"><label for={id('location')}>Delivery location</label><input id={id('location')} name="delivery_location" required placeholder="City and state" /></div>
+        <div class="field"><label for={id('date')}>Date required</label><input id={id('date')} name="date_required" type="date" data-min-today /></div>
+      </div>
+      <div class="field">
+        <label for={id('file')}>Specification or tender document (optional)</label>
+        <input id={id('file')} name="document" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png" data-max-mb="10" aria-describedby={id('file-hint')} />
+        <small id={id('file-hint')}>PDF, Word, Excel or image, up to 10 MB.</small>
+      </div>
+    </Fragment>
+  )}
+
+  {kind === 'partner' && (
+    <div class="field">
+      <label for={id('type')}>You are a</label>
+      <select id={id('type')} name="partner_type" required data-prefill="type">
+        <option value="">Choose one</option>
+        <option value="oem">Manufacturer or OEM</option>
+        <option value="distributor">Distributor</option>
+        <option value="contractor">Contractor</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
+  )}
+
+  <div class="row">
+    <div class="field"><label for={id('name')}>Full name</label><input id={id('name')} name="name" required autocomplete="name" placeholder="e.g. Adaeze Okafor" /></div>
+    <div class="field"><label for={id('org')}>Organisation{kind === 'contact' && ' (optional)'}</label><input id={id('org')} name="organisation" autocomplete="organization" required={kind !== 'contact'} placeholder="Company or agency name" /></div>
+  </div>
+
+  {kind === 'quote' && (
+    <div class="field">
+      <label for={id('org-type')}>Type of organisation</label>
+      <select id={id('org-type')} name="organisation_type" required>
+        <option value="">Choose one</option>
+        <option value="corporate">Corporate</option>
+        <option value="government">Government</option>
+        <option value="institution">Institution</option>
+      </select>
+    </div>
+  )}
+  {kind === 'partner' && (
+    <div class="field"><label for={id('country')}>Country</label><input id={id('country')} name="country" required autocomplete="country-name" placeholder="Where your organisation is based" /></div>
+  )}
+
+  <div class="row">
+    <div class="field"><label for={id('email')}>Email</label><input id={id('email')} name="email" type="email" required autocomplete="email" placeholder="you@company.com" /></div>
+    <div class="field"><label for={id('phone')}>Phone{kind === 'contact' && ' (optional)'}</label><input id={id('phone')} name="phone" type="tel" autocomplete="tel" required={kind !== 'contact'} placeholder="+234 800 000 0000" /></div>
+  </div>
+
+  {kind !== 'quote' && (
+    <div class="field">
+      <label for={id('message')}>{kind === 'partner' ? 'Details' : 'Message'}</label>
+      <textarea id={id('message')} name="message" required placeholder={kind === 'partner' ? 'Your products or services, and the kind of partnership you have in mind' : 'How can we help?'}></textarea>
+    </div>
+  )}
+
+  <label class="check">
+    <input type="checkbox" name="consent" value="yes" required />
+    <span>I agree that Begi Paramount may use these details to respond to my enquiry, as set out in the <a href="/privacy">privacy notice</a>.</span>
+  </label>
+  <div><button class="btn" type="submit">{button}</button></div>
+  <p class="form-status" role="status" tabindex="-1" hidden></p>
+</form>

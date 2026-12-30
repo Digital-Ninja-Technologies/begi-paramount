@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import Tbc from '../components/Tbc.astro';
+import { site } from '../data/site';
+const { contact } = site;
+---
+<Base title="Contact" description="Contact Begi Paramount Investment Ltd by phone, email or enquiry form.">
+  <PageHero title="Contact us" lead="For prices, use the quote form. For anything else, call, email or write to us here." >
+    <div class="actions"><a class="btn" href="/request-a-quote">Request a quote</a><a class="btn line" href="/partner-with-us#enquiry">Partnership enquiry</a></div>
+  </PageHero>
+  <section class="band tint">
+    <div class="split">
+      <div>
+        <h2>Head office<Tbc show={!contact.confirmed} /></h2>
+        <dl class="rows">
+          <div><dt>Address</dt><dd>{contact.address}</dd></div>
+          <div><dt>Phone</dt><dd><a href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a></dd></div>
+          <div><dt>Email</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
+          <div><dt>Hours</dt><dd>{contact.hours}</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h2 class="write">Write to us</h2>
+        <EnquiryForm kind="contact" />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  dl { margin-top: 1.75rem !important; }
+  dl > div { grid-template-columns: 6rem minmax(0, 1fr); padding: 1rem 0; gap: 1rem; }
+  dt { color: var(--muted); }
+  dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+  .write { margin-bottom: 1.75rem; }
+</style>
