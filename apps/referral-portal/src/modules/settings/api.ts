@@ -1,5 +1,5 @@
-import type { ContentInput, SettingsInput } from "@begi/contracts";
-import type { Settings } from "@begi/domain";
+import type { ContentInput, SettingsInput } from "@begi-paramount/contracts";
+import type { Settings } from "@begi-paramount/domain";
 import { type ApiResponse, apiClient } from "#/lib/api-client";
 
 export async function fetchSettings(): Promise<Settings> {

@@ -1,5 +1,5 @@
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip";
-import { cn } from "@begi/ui/lib/utils";
+import { cn } from "@begi-paramount/ui/lib/utils";
 
 function TooltipProvider({
   delay = 0,

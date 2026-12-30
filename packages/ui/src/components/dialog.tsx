@@ -1,6 +1,6 @@
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
-import { Button } from "@begi/ui/components/button";
-import { cn } from "@begi/ui/lib/utils";
+import { Button } from "@begi-paramount/ui/components/button";
+import { cn } from "@begi-paramount/ui/lib/utils";
 import { XIcon } from "lucide-react";
 import type * as React from "react";
 

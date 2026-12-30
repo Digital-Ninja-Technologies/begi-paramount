@@ -6,7 +6,7 @@ import {
   inScope,
   type Referrer,
   seed,
-} from "@begi/domain";
+} from "@begi-paramount/domain";
 import {
   createContext,
   type ReactNode,

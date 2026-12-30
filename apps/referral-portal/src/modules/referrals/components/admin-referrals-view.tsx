@@ -6,7 +6,7 @@ import {
   newestFirst,
   REFERRAL_STATUS,
   visibleReferrals,
-} from "@begi/domain";
+} from "@begi-paramount/domain";
 import { useEffect, useState } from "react";
 import { Need } from "#/components/shell";
 import {

@@ -10,7 +10,7 @@ description: Routing, /referral basepath, Vercel rewrite contract, search param 
 Mounted at **`/referral`** via `VITE_BASE_PATH=/referral` (default).
 
 - **Thin routes:** Keep files in `apps/referral-portal/src/routes/` minimal —
-  `validateSearch` (Zod schemas from `@begi/contracts`) -> delegate to a
+  `validateSearch` (Zod schemas from `@begi-paramount/contracts`) -> delegate to a
   view component in `apps/referral-portal/src/modules/<name>/components/`.
 - **Dynamic params:** Read via `Route.useParams()` inside the route component.
 - **Active nav links:** Use `<Link to={href} activeProps={{ "aria-current": "page" }} activeOptions={{ exact: href === home }}>` so TanStack Router handles the
@@ -30,7 +30,7 @@ Mounted at **`/referral`** via `VITE_BASE_PATH=/referral` (default).
 Never hand-edit `apps/referral-portal/src/routeTree.gen.ts`. Run:
 
 ```bash
-pnpm --filter @begi/referral-portal generate-routes
+pnpm --filter @begi-paramount/referral-portal generate-routes
 ```
 
 after adding, moving, or removing route files.

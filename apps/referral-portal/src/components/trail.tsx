@@ -1,4 +1,8 @@
-import { dateTime, REFERRAL_STATUS, type Referral } from "@begi/domain";
+import {
+  dateTime,
+  REFERRAL_STATUS,
+  type Referral,
+} from "@begi-paramount/domain";
 
 export function Trail({ r }: { r: Referral }) {
   return (

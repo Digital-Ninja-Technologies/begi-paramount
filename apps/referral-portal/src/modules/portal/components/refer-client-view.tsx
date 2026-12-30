@@ -4,7 +4,7 @@ import {
   type CompanyId,
   company,
   toKobo,
-} from "@begi/domain";
+} from "@begi-paramount/domain";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { type FormEvent, useState } from "react";
 import { Empty, ErrorNote, Field, PageHead, Section } from "#/components/ui";

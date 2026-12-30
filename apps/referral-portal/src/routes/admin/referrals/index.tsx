@@ -1,4 +1,4 @@
-import { adminReferralsSearchSchema } from "@begi/contracts";
+import { adminReferralsSearchSchema } from "@begi-paramount/contracts";
 import { createFileRoute } from "@tanstack/react-router";
 import { AdminReferralsView } from "#/modules/referrals/components/admin-referrals-view";
 

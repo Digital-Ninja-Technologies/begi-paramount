@@ -4,7 +4,7 @@ import {
   naira,
   requestWithdrawal,
   toKobo,
-} from "@begi/domain";
+} from "@begi-paramount/domain";
 import { useState } from "react";
 import { Field, FormDialog } from "#/components/ui";
 import { useMe } from "#/lib/store";

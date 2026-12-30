@@ -1,4 +1,10 @@
-import { company, date, lastEvent, naira, type Referral } from "@begi/domain";
+import {
+  company,
+  date,
+  lastEvent,
+  naira,
+  type Referral,
+} from "@begi-paramount/domain";
 import { type Col, ReferralPill, Two } from "#/components/ui";
 
 export const referralCols: Col<Referral>[] = [

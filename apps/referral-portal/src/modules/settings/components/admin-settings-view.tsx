@@ -4,7 +4,7 @@ import {
   saveContent,
   saveSettings,
   toKobo,
-} from "@begi/domain";
+} from "@begi-paramount/domain";
 import { type FormEvent, useState } from "react";
 import { Need } from "#/components/shell";
 import { ErrorNote, Field, PageHead, Section } from "#/components/ui";

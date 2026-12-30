@@ -1,9 +1,9 @@
 ---
 name: referral-domain
-description: Authoritative business rules for @begi/domain — integer kobo money, BigInt basis-point proportional part payments, 14-day holding period, 90-day attribution, 48-hour bank change pause, per-user permissions (can(), never role checks), company scoping, last super-admin guard, Gavikina form-only rule, and CSV safety. Load before modifying domain logic, permissions, commission rules, or payment/withdrawal flows.
+description: Authoritative business rules for @begi-paramount/domain — integer kobo money, BigInt basis-point proportional part payments, 14-day holding period, 90-day attribution, 48-hour bank change pause, per-user permissions (can(), never role checks), company scoping, last super-admin guard, Gavikina form-only rule, and CSV safety. Load before modifying domain logic, permissions, commission rules, or payment/withdrawal flows.
 ---
 
-# Referral & commission domain (`@begi/domain`)
+# Referral & commission domain (`@begi-paramount/domain`)
 
 All pure business rules live in `packages/domain/src/` and are covered by
 Vitest tests in `packages/domain/tests/{money,permissions}.test.ts`. The
@@ -50,7 +50,7 @@ reads and writes.
 
 - **Never check `user.role` directly.** A role only populates starting
   permissions; permissions are saved **per person**. Always call
-  `can(user, permission, companyId)` from `@begi/domain`.
+  `can(user, permission, companyId)` from `@begi-paramount/domain`.
 - **Company scope (`inScope`):** Users scoped to specific companies cannot
   view or act on referrals/rules/withdrawals touching other companies. For
   multi-company withdrawals, acting requires covering **every** company whose
@@ -71,6 +71,6 @@ reads and writes.
 After any change to `packages/domain`:
 
 ```bash
-pnpm --filter @begi/domain typecheck
-pnpm --filter @begi/domain test
+pnpm --filter @begi-paramount/domain typecheck
+pnpm --filter @begi-paramount/domain test
 ```

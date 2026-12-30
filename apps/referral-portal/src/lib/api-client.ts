@@ -4,7 +4,7 @@ import {
   type ApiResponse,
   createApiClient,
   type PaginatedResponse,
-} from "@begi/api-client";
+} from "@begi-paramount/api-client";
 import { APP_BASEPATH, env } from "#/env";
 
 const TOKEN_KEY = "begi_referral_token";

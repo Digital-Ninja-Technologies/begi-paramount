@@ -7,7 +7,7 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from "@begi/ui/components/alert-dialog";
+} from "@begi-paramount/ui/components/alert-dialog";
 import { createContext, type ReactNode, use, useRef, useState } from "react";
 
 interface ConfirmOptions {

@@ -19,7 +19,7 @@ import {
   saveUser,
   toggle,
   type UserInput,
-} from "@begi/domain";
+} from "@begi-paramount/domain";
 import { useNavigate } from "@tanstack/react-router";
 import { Check, RotateCcw, X } from "lucide-react";
 import { useState } from "react";

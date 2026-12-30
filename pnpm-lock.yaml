@@ -187,16 +187,16 @@ importers:
 
   apps/referral-portal:
     dependencies:
-      '@begi/api-client':
+      '@begi-paramount/api-client':
         specifier: workspace:*
         version: link:../../packages/api-client
-      '@begi/contracts':
+      '@begi-paramount/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@begi/domain':
+      '@begi-paramount/domain':
         specifier: workspace:*
         version: link:../../packages/domain
-      '@begi/ui':
+      '@begi-paramount/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@hookform/resolvers':
@@ -317,7 +317,7 @@ importers:
 
   packages/contracts:
     dependencies:
-      '@begi/domain':
+      '@begi-paramount/domain':
         specifier: workspace:*
         version: link:../domain
       zod:

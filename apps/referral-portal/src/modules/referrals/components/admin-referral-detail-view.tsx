@@ -24,7 +24,7 @@ import {
   toBasisPoints,
   toKobo,
   visibleReferrals,
-} from "@begi/domain";
+} from "@begi-paramount/domain";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Payments, readCommission, termsText } from "#/components/commission";

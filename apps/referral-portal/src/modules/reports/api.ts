@@ -1,4 +1,4 @@
-import type { CompanyId } from "@begi/domain";
+import type { CompanyId } from "@begi-paramount/domain";
 import { type ApiResponse, apiClient } from "#/lib/api-client";
 
 export interface ReportRow {

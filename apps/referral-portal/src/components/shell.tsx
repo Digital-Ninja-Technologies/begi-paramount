@@ -1,4 +1,4 @@
-import { can, REFERRER_TYPE, ROLES } from "@begi/domain";
+import { can, REFERRER_TYPE, ROLES } from "@begi-paramount/domain";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import {
   ArrowLeftRight,

@@ -1,4 +1,4 @@
-import type { WithdrawalStatus } from "@begi/domain";
+import type { WithdrawalStatus } from "@begi-paramount/domain";
 import { queryOptions } from "@tanstack/react-query";
 import { fetchWithdrawals } from "./api";
 

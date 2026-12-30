@@ -7,7 +7,7 @@ import {
   type Tone,
   WITHDRAWAL_STATUS,
   type WithdrawalStatus,
-} from "@begi/domain";
+} from "@begi-paramount/domain";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowLeft,

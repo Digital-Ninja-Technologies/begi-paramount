@@ -1,4 +1,4 @@
-import { adminWithdrawalsSearchSchema } from "@begi/contracts";
+import { adminWithdrawalsSearchSchema } from "@begi-paramount/contracts";
 import { createFileRoute } from "@tanstack/react-router";
 import { AdminWithdrawalsView } from "#/modules/withdrawals/components/admin-withdrawals-view";
 

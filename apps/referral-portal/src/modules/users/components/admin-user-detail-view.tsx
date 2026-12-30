@@ -1,4 +1,4 @@
-import { dateTime, isSuper, setUserStatus } from "@begi/domain";
+import { dateTime, isSuper, setUserStatus } from "@begi-paramount/domain";
 import { useState } from "react";
 import { Need } from "#/components/shell";
 import { Empty, FormDialog, PageHead, Section } from "#/components/ui";

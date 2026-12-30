@@ -11,7 +11,7 @@ import {
   ruleText,
   toBasisPoints,
   toKobo,
-} from "@begi/domain";
+} from "@begi-paramount/domain";
 import type { CSSProperties } from "react";
 import { EarningPill } from "./ui";
 

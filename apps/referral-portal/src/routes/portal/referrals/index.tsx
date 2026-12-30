@@ -1,4 +1,4 @@
-import { portalReferralsSearchSchema } from "@begi/contracts";
+import { portalReferralsSearchSchema } from "@begi-paramount/contracts";
 import { createFileRoute } from "@tanstack/react-router";
 import { MyReferralsView } from "#/modules/portal/components/my-referrals-view";
 

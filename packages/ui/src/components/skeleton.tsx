@@ -1,4 +1,4 @@
-import { cn } from "@begi/ui/lib/utils";
+import { cn } from "@begi-paramount/ui/lib/utils";
 import type { ComponentProps, ElementType } from "react";
 
 export interface SkeletonProps extends ComponentProps<"div"> {

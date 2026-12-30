@@ -1,13 +1,13 @@
 ---
 name: api-and-contracts
-description: External backend integration patterns across @begi/api-client, @begi/contracts, and apps/referral-portal/src/modules/* (api.ts, query-options.ts, VITE_API_BASE_URL, VITE_USE_MOCKS review mode). Load before adding API calls, Zod schemas, TanStack Query hooks, or switching screens from the mock store to the live backend.
+description: External backend integration patterns across @begi-paramount/api-client, @begi-paramount/contracts, and apps/referral-portal/src/modules/* (api.ts, query-options.ts, VITE_API_BASE_URL, VITE_USE_MOCKS review mode). Load before adding API calls, Zod schemas, TanStack Query hooks, or switching screens from the mock store to the live backend.
 ---
 
 # API clients, contracts & backend transition
 
 ## Shared packages
 
-- **`@begi/api-client` (`packages/api-client`):** Framework-agnostic
+- **`@begi-paramount/api-client` (`packages/api-client`):** Framework-agnostic
   `createApiClient()` factory with:
   - Automatic `Authorization: Bearer <token>` header injection.
   - Proper `FormData` handling (omits `Content-Type: application/json` so the
@@ -16,7 +16,7 @@ description: External backend integration patterns across @begi/api-client, @beg
     `/auth/sign-in`).
   - Structured Zod `errors.formErrors` / `errors.fieldErrors` extraction into
     `ApiError`.
-- **`@begi/contracts` (`packages/contracts`):** Shared Zod v4 schemas for
+- **`@begi-paramount/contracts` (`packages/contracts`):** Shared Zod v4 schemas for
   auth, referrals, commission rules, payments, withdrawals (10-digit NUBAN),
   users, settings/content, and router search params.
 
@@ -33,7 +33,7 @@ Each vertical feature module contains:
 Currently `VITE_USE_MOCKS=true` enables `StoreProvider` (`src/lib/store.tsx`)
 and the yellow `ReviewBar`. When wiring the external backend:
 
-1. Ensure the backend enforces every rule in `@begi/domain` server-side
+1. Ensure the backend enforces every rule in `@begi-paramount/domain` server-side
    (kobo arithmetic, `can()` permissions, company scoping, audit trail).
 2. Replace `useStore()` / `useMe()` / `useAdmin()` reads and `run()` mutations
    inside each module view with `useQuery(moduleQueryOptions(...))` and

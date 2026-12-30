@@ -123,7 +123,7 @@ async function ensureServerReachable(baseUrl: string) {
     // Fall through to helpful error
   }
   console.error(
-    `Local app is not reachable at ${baseUrl}. Start it with "pnpm --filter @begi/referral-portal dev" (or pass --base-url) first.`,
+    `Local app is not reachable at ${baseUrl}. Start it with "pnpm --filter @begi-paramount/referral-portal dev" (or pass --base-url) first.`,
   );
   process.exit(1);
 }

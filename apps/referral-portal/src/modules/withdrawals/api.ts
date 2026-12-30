@@ -1,5 +1,8 @@
-import type { MarkPaidInput, ReviewWithdrawalInput } from "@begi/contracts";
-import type { Withdrawal, WithdrawalStatus } from "@begi/domain";
+import type {
+  MarkPaidInput,
+  ReviewWithdrawalInput,
+} from "@begi-paramount/contracts";
+import type { Withdrawal, WithdrawalStatus } from "@begi-paramount/domain";
 import { type ApiResponse, apiClient } from "#/lib/api-client";
 
 export async function fetchWithdrawals(

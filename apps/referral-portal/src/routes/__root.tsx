@@ -1,5 +1,5 @@
-import { Button } from "@begi/ui/components/button";
-import { Toaster } from "@begi/ui/components/toast";
+import { Button } from "@begi-paramount/ui/components/button";
+import { Toaster } from "@begi-paramount/ui/components/toast";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import type { QueryClient } from "@tanstack/react-query";
 import { ReactQueryDevtoolsPanel } from "@tanstack/react-query-devtools";

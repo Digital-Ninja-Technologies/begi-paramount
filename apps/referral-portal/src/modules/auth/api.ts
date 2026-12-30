@@ -1,5 +1,5 @@
-import type { SignInInput, SignUpInput } from "@begi/contracts";
-import type { AdminUser, Referrer } from "@begi/domain";
+import type { SignInInput, SignUpInput } from "@begi-paramount/contracts";
+import type { AdminUser, Referrer } from "@begi-paramount/domain";
 import { type ApiResponse, apiClient } from "#/lib/api-client";
 
 export type AuthSession =

@@ -35,9 +35,9 @@ Load `human-writing` alongside this skill to remove AI-sounding phrasing.
 - **No em dashes (`—`) in user-facing prose.** Use a comma, colon, full stop,
   or parentheses instead.
 - **Currency & numbers:** Nigerian Naira formatted from integer kobo with
-  `naira()` / `nairaShort()` from `@begi/domain` (`en-NG` grouping).
+  `naira()` / `nairaShort()` from `@begi-paramount/domain` (`en-NG` grouping).
 - **Time zone:** `Africa/Lagos` (`WAT`), formatted via `date()` / `dateTime()`
-  from `@begi/domain`.
+  from `@begi-paramount/domain`.
 - **Loading text:** `-ing` plus real ellipsis (`Loading…`, `Saving…`).
 - **Toast / status copy:** Short past tense (`Referral sent.`, `Rule ended.`,
   `Settings saved.`).

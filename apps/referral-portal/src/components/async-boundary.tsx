@@ -1,4 +1,4 @@
-import { Button } from "@begi/ui/components/button";
+import { Button } from "@begi-paramount/ui/components/button";
 import { QueryErrorResetBoundary } from "@tanstack/react-query";
 import { AlertCircle, Loader2, RefreshCcw } from "lucide-react";
 import type React from "react";

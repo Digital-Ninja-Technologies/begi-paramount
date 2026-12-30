@@ -1,4 +1,4 @@
-import { ALL_PERMISSIONS } from "@begi/domain";
+import { ALL_PERMISSIONS } from "@begi-paramount/domain";
 import { z } from "zod";
 import { companyIdSchema } from "./referral";
 

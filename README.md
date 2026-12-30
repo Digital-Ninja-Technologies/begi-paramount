@@ -13,10 +13,10 @@ Turborepo + pnpm monorepo for Begi Paramount Investment Ltd.
 
 | Path | Package | Purpose |
 | --- | --- | --- |
-| [`packages/domain/`](packages/domain) | `@begi/domain` | Pure domain logic: kobo money arithmetic, commission rules, permissions, balances, reporting, seed data, and domain tests |
-| [`packages/contracts/`](packages/contracts) | `@begi/contracts` | Shared Zod v4 schemas for forms, API payloads, and router search params |
-| [`packages/api-client/`](packages/api-client) | `@begi/api-client` | Framework-agnostic HTTP client with bearer auth, Zod error extraction, and `FormData` support |
-| [`packages/ui/`](packages/ui) | `@begi/ui` | Shared shadcn/Base UI primitives and Tailwind v4 Begi Paramount design tokens |
+| [`packages/domain/`](packages/domain) | `@begi-paramount/domain` | Pure domain logic: kobo money arithmetic, commission rules, permissions, balances, reporting, seed data, and domain tests |
+| [`packages/contracts/`](packages/contracts) | `@begi-paramount/contracts` | Shared Zod v4 schemas for forms, API payloads, and router search params |
+| [`packages/api-client/`](packages/api-client) | `@begi-paramount/api-client` | Framework-agnostic HTTP client with bearer auth, Zod error extraction, and `FormData` support |
+| [`packages/ui/`](packages/ui) | `@begi-paramount/ui` | Shared shadcn/Base UI primitives and Tailwind v4 Begi Paramount design tokens |
 
 ## Commands
 
@@ -25,9 +25,9 @@ Run from the repository root:
 ```bash
 pnpm install
 pnpm dev                                 # run all apps via Turborepo
-pnpm --filter @begi/website dev     # website on :4321
-pnpm --filter @begi/referral-portal dev    # referral portal on :3000/referral
-pnpm --filter @begi/referral-portal generate-routes
+pnpm --filter @begi-paramount/website dev     # website on :4321
+pnpm --filter @begi-paramount/referral-portal dev    # referral portal on :3000/referral
+pnpm --filter @begi-paramount/referral-portal generate-routes
 pnpm typecheck
 pnpm test
 pnpm check                               # Biome lint + format check

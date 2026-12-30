@@ -1,4 +1,4 @@
-import { COMPANIES } from "@begi/domain";
+import { COMPANIES } from "@begi-paramount/domain";
 import { Link } from "@tanstack/react-router";
 import { Copy, Share2 } from "lucide-react";
 import { useMe } from "#/lib/store";

@@ -1,4 +1,4 @@
-import { company, date, naira, termsFor } from "@begi/domain";
+import { company, date, naira, termsFor } from "@begi-paramount/domain";
 import { Payments, termsText } from "#/components/commission";
 import { Trail } from "#/components/trail";
 import { Empty, PageHead, ReferralPill, Section } from "#/components/ui";

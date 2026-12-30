@@ -1,4 +1,4 @@
-import { dateTime } from "@begi/domain";
+import { dateTime } from "@begi-paramount/domain";
 import { useState } from "react";
 import { Need } from "#/components/shell";
 import { Empty, PageHead, Table, Two } from "#/components/ui";

@@ -1,4 +1,9 @@
-import { date, maskAccount, REFERRER_TYPE, saveBank } from "@begi/domain";
+import {
+  date,
+  maskAccount,
+  REFERRER_TYPE,
+  saveBank,
+} from "@begi-paramount/domain";
 import { useState } from "react";
 import { Empty, Field, FormDialog, PageHead, Section } from "#/components/ui";
 import { useMe } from "#/lib/store";

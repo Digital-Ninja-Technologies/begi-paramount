@@ -1,4 +1,4 @@
-import { Button } from "@begi/ui/components/button";
+import { Button } from "@begi-paramount/ui/components/button";
 import { type ErrorComponentProps, Link } from "@tanstack/react-router";
 import { AlertCircle } from "lucide-react";
 

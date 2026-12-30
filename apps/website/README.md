@@ -10,9 +10,9 @@ From the repository root:
 
 ```bash
 pnpm install
-pnpm --filter @begi/website dev       # http://localhost:4321
-pnpm --filter @begi/website build     # static site in apps/website/dist/
-pnpm --filter @begi/website preview   # serve the build
+pnpm --filter @begi-paramount/website dev       # http://localhost:4321
+pnpm --filter @begi-paramount/website build     # static site in apps/website/dist/
+pnpm --filter @begi-paramount/website preview   # serve the build
 ```
 
 When deploying on Vercel, set the project's Root Directory to `apps/website`.

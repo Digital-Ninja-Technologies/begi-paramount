@@ -8,7 +8,7 @@ import {
   newestFirst,
   percent,
   withdrawalBlock,
-} from "@begi/domain";
+} from "@begi-paramount/domain";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import {

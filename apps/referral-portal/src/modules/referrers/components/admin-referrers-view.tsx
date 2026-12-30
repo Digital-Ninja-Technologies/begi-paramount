@@ -4,7 +4,7 @@ import {
   REFERRER_TYPE,
   type ReferrerStatus,
   visibleReferrals,
-} from "@begi/domain";
+} from "@begi-paramount/domain";
 import { useEffect, useState } from "react";
 import { Need } from "#/components/shell";
 import {

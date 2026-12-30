@@ -6,7 +6,7 @@ import {
   naira,
   results,
   visibleReferrals,
-} from "@begi/domain";
+} from "@begi-paramount/domain";
 import { Printer } from "lucide-react";
 import { useState } from "react";
 import { Need } from "#/components/shell";

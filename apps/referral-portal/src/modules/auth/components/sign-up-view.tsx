@@ -1,4 +1,4 @@
-import { signUp } from "@begi/domain";
+import { signUp } from "@begi-paramount/domain";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { type FormEvent, useState } from "react";
 import { Gate } from "#/components/gate";

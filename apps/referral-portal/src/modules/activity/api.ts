@@ -1,4 +1,4 @@
-import type { AuditEntry } from "@begi/domain";
+import type { AuditEntry } from "@begi-paramount/domain";
 import { type ApiResponse, apiClient } from "#/lib/api-client";
 
 export async function fetchAuditLog(q?: string): Promise<AuditEntry[]> {

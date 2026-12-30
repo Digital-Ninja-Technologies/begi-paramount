@@ -10,7 +10,7 @@ import {
   results,
   visibleReferrals,
   visibleWithdrawals,
-} from "@begi/domain";
+} from "@begi-paramount/domain";
 import { Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
 import { type CSSProperties, useState } from "react";

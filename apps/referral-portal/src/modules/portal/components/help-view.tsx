@@ -1,4 +1,4 @@
-import { COMPANIES, naira, ruleText } from "@begi/domain";
+import { COMPANIES, naira, ruleText } from "@begi-paramount/domain";
 import { PageHead, Section, Table } from "#/components/ui";
 import { useMe } from "#/lib/store";
 

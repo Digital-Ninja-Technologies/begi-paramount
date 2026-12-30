@@ -1,4 +1,4 @@
-import { company, isCustom, isSuper, ROLES } from "@begi/domain";
+import { company, isCustom, isSuper, ROLES } from "@begi-paramount/domain";
 import { Link } from "@tanstack/react-router";
 import { Need } from "#/components/shell";
 import { PageHead, Pill, Table, Two } from "#/components/ui";

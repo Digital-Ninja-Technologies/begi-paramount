@@ -1,4 +1,8 @@
-import { COMPANIES, newestFirst, type ReferralStatus } from "@begi/domain";
+import {
+  COMPANIES,
+  newestFirst,
+  type ReferralStatus,
+} from "@begi-paramount/domain";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Empty, PageHead, Table, Tabs } from "#/components/ui";

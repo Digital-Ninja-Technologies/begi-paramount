@@ -5,8 +5,8 @@ import type {
   ReferralStatusUpdateInput,
   ResolveFlagInput,
   ReversePaymentInput,
-} from "@begi/contracts";
-import type { CompanyId, Referral } from "@begi/domain";
+} from "@begi-paramount/contracts";
+import type { CompanyId, Referral } from "@begi-paramount/domain";
 import { type ApiResponse, apiClient } from "#/lib/api-client";
 
 export interface ReferralsParams {

@@ -1,4 +1,8 @@
-import type { Referrer, ReferrerStatus, ReferrerType } from "@begi/domain";
+import type {
+  Referrer,
+  ReferrerStatus,
+  ReferrerType,
+} from "@begi-paramount/domain";
 import { type ApiResponse, apiClient } from "#/lib/api-client";
 
 export interface ReferrersParams {

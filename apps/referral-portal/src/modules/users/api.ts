@@ -1,5 +1,8 @@
-import type { UserSchemaInput, UserStatusInput } from "@begi/contracts";
-import type { AdminUser } from "@begi/domain";
+import type {
+  UserSchemaInput,
+  UserStatusInput,
+} from "@begi-paramount/contracts";
+import type { AdminUser } from "@begi-paramount/domain";
 import { type ApiResponse, apiClient } from "#/lib/api-client";
 
 export async function fetchUsers(): Promise<AdminUser[]> {

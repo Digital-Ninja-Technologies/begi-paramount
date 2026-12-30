@@ -1,5 +1,5 @@
-import type { CommissionRuleInput } from "@begi/contracts";
-import type { CommissionRule } from "@begi/domain";
+import type { CommissionRuleInput } from "@begi-paramount/contracts";
+import type { CommissionRule } from "@begi-paramount/domain";
 import { type ApiResponse, apiClient } from "#/lib/api-client";
 
 export async function fetchCommissionRules(): Promise<CommissionRule[]> {

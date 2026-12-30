@@ -43,7 +43,7 @@ Gavikina Energy.
     payments, `can()` permissions, company scoping, Gavikina form-only rule,
     audit trail), `routes-and-ui` (thin TanStack Router routes, `/referral`
     basepath & Vercel rewrite contract, Astro static routes),
-    `api-and-contracts` (`@begi/api-client`, `@begi/contracts`, module
+    `api-and-contracts` (`@begi-paramount/api-client`, `@begi-paramount/contracts`, module
     `api.ts` + `query-options.ts`, mock-to-backend transition).
   - **UI verification & delivery:** `ui-verification` (`pnpm ui:verify` +
     interactive Playwright script for authenticated flows and dialogs),
@@ -55,7 +55,7 @@ Gavikina Energy.
   `site.contact.confirmed` is still `false`.
 - **Money & permissions:** Keep all money in whole kobo and percentages in
   basis points. Always call `can(user, permission, companyId)` from
-  `@begi/domain` — never branch on role names.
+  `@begi-paramount/domain` — never branch on role names.
 - Every change must pass Biome (`pnpm check`), TypeScript (`pnpm typecheck`),
   tests (`pnpm test`), and `pnpm build` for affected packages.
 
@@ -63,9 +63,9 @@ Gavikina Energy.
 
 ```bash
 pnpm dev                                              # turbo dev across apps
-pnpm --filter @begi/website dev                  # website on :4321
-pnpm --filter @begi/referral-portal dev                 # portal on :3000/referral
-pnpm --filter @begi/referral-portal generate-routes     # regenerate routeTree.gen.ts
+pnpm --filter @begi-paramount/website dev                  # website on :4321
+pnpm --filter @begi-paramount/referral-portal dev                 # portal on :3000/referral
+pnpm --filter @begi-paramount/referral-portal generate-routes     # regenerate routeTree.gen.ts
 pnpm typecheck                                        # turbo typecheck
 pnpm test                                             # turbo test (engine, schemas, api-client)
 pnpm check                                            # biome lint + format check
@@ -90,7 +90,7 @@ apps/
                        users, activity, settings
     routes/            thin TanStack Router file routes (/, /sign-up, /portal/*, /admin/*)
     store/             dialog-store.ts
-    styles/            app.css (imports @begi/ui/globals.css + portal styles)
+    styles/            app.css (imports @begi-paramount/ui/globals.css + portal styles)
 packages/
   domain/src/          types, config, permissions, format, select, actions, report, seed
   contracts/src/       Zod v4 schemas + search param validators

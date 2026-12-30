@@ -8,7 +8,7 @@ import {
   endRule,
   naira,
   ruleText,
-} from "@begi/domain";
+} from "@begi-paramount/domain";
 import { useState } from "react";
 import { readCommission } from "#/components/commission";
 import { Need } from "#/components/shell";

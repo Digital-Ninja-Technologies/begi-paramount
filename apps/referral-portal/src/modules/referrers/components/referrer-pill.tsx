@@ -1,4 +1,4 @@
-import type { ReferrerStatus } from "@begi/domain";
+import type { ReferrerStatus } from "@begi-paramount/domain";
 import { Pill } from "#/components/ui";
 
 export function ReferrerPill({ status }: { status: ReferrerStatus }) {

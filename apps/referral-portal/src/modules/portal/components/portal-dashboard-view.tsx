@@ -1,4 +1,9 @@
-import { balance, lastEvent, naira, withdrawalBlock } from "@begi/domain";
+import {
+  balance,
+  lastEvent,
+  naira,
+  withdrawalBlock,
+} from "@begi-paramount/domain";
 import { Link } from "@tanstack/react-router";
 import { Send } from "lucide-react";
 import { useState } from "react";

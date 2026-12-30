@@ -7,7 +7,7 @@ import {
   visibleWithdrawals,
   WITHDRAWAL_STATUS,
   type WithdrawalStatus,
-} from "@begi/domain";
+} from "@begi-paramount/domain";
 import { useEffect, useState } from "react";
 import { Need } from "#/components/shell";
 import {

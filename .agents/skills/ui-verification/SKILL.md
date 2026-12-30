@@ -12,8 +12,8 @@ screenshots before finishing.
 ## Prerequisites
 
 1. Check whether the target dev server is already running before starting one:
-   - `apps/referral-portal`: `pnpm --filter @begi/referral-portal dev` (`http://localhost:3000/referral`)
-   - `apps/website`: `pnpm --filter @begi/website dev` (`http://localhost:4321`)
+   - `apps/referral-portal`: `pnpm --filter @begi-paramount/referral-portal dev` (`http://localhost:3000/referral`)
+   - `apps/website`: `pnpm --filter @begi-paramount/website dev` (`http://localhost:4321`)
 2. Install Playwright Chromium once per machine if missing:
    `pnpm playwright:install`
 
